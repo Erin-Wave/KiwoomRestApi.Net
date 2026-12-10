@@ -7,7 +7,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/KiwoomRestApi.Net.svg?label=NuGet&color=blue)](https://www.nuget.org/packages/KiwoomRestApi.Net)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/KiwoomRestApi.Net.svg?label=Downloads&color=blueviolet)](https://www.nuget.org/packages/KiwoomRestApi.Net)
 [![License](https://img.shields.io/github/license/dongbin300/KiwoomRestApi.Net.svg?label=License&color=green)](https://github.com/dongbin300/KiwoomRestApi.Net/blob/main/LICENSE)
-[![.NET](https://img.shields.io/badge/.NET-Standard%202.0%20%7C%206%20%7C%208%20%7C%209%20%7C%2010-512bd4)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-Standard%202.0%20%7C%206%20%7C%208%20%7C%209%20%7C%2010%20%7C%2011-512bd4)](https://dotnet.microsoft.com/)
 
 [문서](https://dongbin300.github.io/KiwoomRestApi.Net/) · [이슈](https://github.com/dongbin300/KiwoomRestApi.Net/issues) · [FAQ](docs/FAQ.html) · [키움 API 가이드](https://openapi.kiwoom.com/guide/apiguide)
 
@@ -318,8 +318,8 @@ Console.WriteLine($"금현물 잔고평가금액: {goldEvaluationBalances.Data.B
 
 | 구분 | 제한 | 권장사항 |
 |:----:|:----:|----------|
-| **국내주식 API 호출** | 기본 초당 5 회 (주문 TR 포함)<br>**초당 1 회** (31개, 2026.11.12~): 계좌 TR kt00001~kt00018, 예약 조회 kt03317·kt03318, 소수점 조회 ka14640·kt14404~kt14407·kt14430·kt14641, 금현물 계좌 kt50020·kt50021·kt50030~kt50032·kt50075, ka00190·ka00196·ka04196<br>**초당 3 회** (51개, 2026.12.09~ 일시 감축): 차트 ka10079~ka10083·ka10094·ka11079~ka11083·ka11094·ka20004~ka20008·ka20019·ka50079~ka50083·ka50091·ka50092, 일별주가 ka10086, 투자자/기관 ka10044~ka10047·ka10060·ka10063·ka10064·ka10066·ka10078, 호가·체결 ka10004~ka10007·ka10011 등 | Rate limiting 구현, TR별 한도 확인 |
-| **미국주식 API 호출** | 주문 10 회 / 조회 5 회 / 환전 1 회 (초당, 피크타임 09~10시는 3 / 3 / 1 회)<br>전체 초당 50 회, 차트 초당 20 회, 종목리스트(usa10099) 분당 5 회 | Rate limiting 구현 |
+| **국내주식 API 호출** | 기본 초당 5 회 (주문 TR 포함)<br>**초당 1 회** (31개, 2026.11.12\~): 계좌 TR kt00001\~kt00018, 예약 조회 kt03317·kt03318, 소수점 조회 ka14640·kt14404\~kt14407·kt14430·kt14641, 금현물 계좌 kt50020·kt50021·kt50030\~kt50032·kt50075, ka00190·ka00196·ka04196<br>**초당 3 회** (51개, 2026.12.09\~ 일시 감축): 차트 ka10079\~ka10083·ka10094·ka11079\~ka11083·ka11094·ka20004\~ka20008·ka20019·ka50079\~ka50083·ka50091·ka50092, 일별주가 ka10086, 투자자/기관 ka10044\~ka10047·ka10060·ka10063·ka10064·ka10066·ka10078, 호가·체결 ka10004\~ka10007·ka10011 등 | Rate limiting 구현, TR별 한도 확인 |
+| **미국주식 API 호출** | 주문 10 회 / 조회 5 회 / 환전 1 회 (초당, 피크타임 09\~10시는 3 / 3 / 1 회)<br>전체 초당 50 회, 차트 초당 20 회, 종목리스트(usa10099) 분당 5 회 | Rate limiting 구현 |
 | **모의투자** | TR 1개당 초당 1 회 | 테스트 시 호출 간격 조절 |
 | **실시간 구독** | 세션당 200 종목 | 필요한 종목만 구독 |
 | **실시간 조건검색** | 세션당 국내 10 건, 미국 10 건 (결과 최대 100 종목) | 사용하지 않는 조건검색 해제 |
@@ -355,14 +355,29 @@ var results = await Task.WhenAll(tasks);
 | .NET | 8.0 |
 | .NET | 9.0 |
 | .NET | 10.0 |
+| .NET | 11.0 |
 
 ---
 
 <details>
 <summary><strong>Release Notes</strong></summary>
 
+### v0.11.1 (2026-12-10)
+- .NET 11 지원, System.Text.Json 보안 업데이트, README 표시 오류 수정
+
+> ⚠️ **보안 업데이트**
+> - `System.Text.Json` 10.0.9에 높음(High) 심각도 서비스 거부 취약점([CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg))이 공개되어 10.0.16으로 올렸습니다. 0.11.0 이하를 사용 중이면 0.11.1로 업데이트하세요.
+
+#### 기타
+- 변경: `System.Text.Json` 10.0.9 → 10.0.16 (netstandard2.0, netstandard2.1, net8.0, net9.0, net10.0, 취약점 [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) 해결)
+- 변경: `Microsoft.Extensions.Options`, `Microsoft.Extensions.Primitives`, `Microsoft.Extensions.DependencyInjection.Abstractions` 10.0.9 → 10.0.16
+- 추가: .NET 11.0 타겟 프레임워크 추가 (`net11.0`, .NET 11부터 `Microsoft.Extensions.Options` 등과 `System.Text.Json`이 기본 프레임워크에 포함되어 패키지 의존성은 `Newtonsoft.Json`만 남음)
+- 변경: README에서 범위 표기(`~`)가 GitHub·NuGet에서 취소선/아래첨자로 표시되던 문제 수정 (API 제한사항 표 등)
+- 변경: 문서 사이트 FAQ의 지원 프레임워크 목록에 .NET 9, 10, 11 반영
+- 변경: 배포 워크플로에서 .NET 11 SDK 설치
+
 ### v0.11.0 (2026-12-10)
-- 키움 REST API 가이드·공지사항(2026.10~12) 변경분 반영 (국내주식 예약주문·소수점 매매 신설, 미국주식 23시간 30분 거래 대응, 유량 정책 변경 등)
+- 키움 REST API 가이드·공지사항(2026.10\~12) 변경분 반영 (국내주식 예약주문·소수점 매매 신설, 미국주식 23시간 30분 거래 대응, 유량 정책 변경 등)
 
 > ⚠️ **변경 안내**
 > - `StockInfo.GetStockInfoAsync(stockCode, date, marginLoanType)`(ka10001)은 명세에 없는 `dt`, `qry_tp`를 보내던 시그니처라 `[Obsolete]`로 표시했습니다. `GetStockInfoAsync(stockCode)`를 사용하세요.
@@ -402,7 +417,7 @@ var results = await Task.WhenAll(tasks);
 
 #### 미국주식
 - 추가: | FE | 미국주식 실시간 체결가에 영업일(50001), 정규장종가(50900), 정규장대비기호(50901), 정규장대비(50902), 정규장등락률(50903) 필드
-- 추가: | usa06012~usa06016 | 미국주식 일·주·월·년·분기 차트 응답에 영업일자(`BusinessDate`) 필드
+- 추가: | usa06012\~usa06016 | 미국주식 일·주·월·년·분기 차트 응답에 영업일자(`BusinessDate`) 필드
 - 추가: | usa20151, usa20590 | 미국주식 일별 체결내역·일별주가 응답에 영업일자(`BusinessDate`) 필드
 - 변경: | FE | 장구분(290)에 주간거래(3) 설명 추가
 - 변경: 영업일자(bus_dt) 전환시점 변경(한국시간 10:30, 서머타임 09:30) 설명 갱신
@@ -412,9 +427,11 @@ var results = await Task.WhenAll(tasks);
 - 변경: README API 제한사항을 키움 유량 정책(2026.12 기준: 계좌 TR 초당 1회, 시세·차트 TR 초당 3회 일시 감축 등)으로 갱신
 - 변경: 빌드 전용 의존성 `Microsoft.SourceLink.GitHub` 10.0.300 → 10.0.405 (전이 의존성 `Microsoft.Build.Tasks.Git` 취약점 [GHSA-23fw-v26w-5fgq](https://github.com/advisories/GHSA-23fw-v26w-5fgq) 해결, 패키지 사용자에게는 전달되지 않는 빌드 시점 의존성)
 - 추가: 네트워크 없이 요청 본문과 응답 파싱을 검증하는 오프라인 단위 테스트(`KiwoomRestApiClientOfflineTests`), 실제 주문이 접수되는 신규 통합 테스트는 `[Explicit]`로 표시
+- 변경: 문서 사이트([API Reference](https://erin-wave.github.io/KiwoomRestApi.Net/api-reference.html), Tutorial, FAQ)를 0.11.0 기준으로 갱신 (소수점 매매·예약주문 등 신규 메서드, 변경된 시그니처, Obsolete 표시, 신규 열거형, 유량 정책 FAQ)
+- 추가: GitHub Actions 배포 워크플로(`.github/workflows/publish.yml`), `v*` 태그 푸시 시 오프라인 테스트 후 NuGet Trusted Publishing(OIDC)으로 nuget.org에 배포
 
 ### v0.10.0 (2026-10-12)
-- 키움 REST API 공지사항(2026.07~10) 및 API 가이드 변경분 반영 (KRX 애프터마켓 신설·NXT 제도 개편, 신규 TR, 조건검색 통합시세 등)
+- 키움 REST API 공지사항(2026.07\~10) 및 API 가이드 변경분 반영 (KRX 애프터마켓 신설·NXT 제도 개편, 신규 TR, 조건검색 통합시세 등)
 
 > ⚠️ **호환성 변경**
 > - 아래 메서드는 `CancellationToken` 앞에 선택 파라미터가 추가되어, `CancellationToken`을 위치 인자로 넘기던 코드는 `cancellationToken:` 이름 지정 인자로 바꿔야 합니다.
@@ -437,7 +454,7 @@ var results = await Task.WhenAll(tasks);
 - 추가: | ka10172, ka10173 | 조건검색 통합시세 지원 거래소구분(`exchangeType`, `KiwoomWebSocketConditionSearchExchangeType`) 파라미터
 - 추가: | ka10065 | 장중투자자별매매상위요청 금액수량구분(`amountQuantityType`) 파라미터
 - 추가: | kt00015 | 위탁종합거래내역요청 조회정렬구분(`sortType`, `KiwoomAccountQuerySortType`) 파라미터
-- 추가: | ka10079~ka10083, ka10094 | 주식 차트 응답에 수정구분자(`UpdatedStockPriceType`), 수정비율(`UpdateRate`) 필드, 분봉 누적거래량(`AccumulatedVolume`) 필드
+- 추가: | ka10079\~ka10083, ka10094 | 주식 차트 응답에 수정구분자(`UpdatedStockPriceType`), 수정비율(`UpdateRate`) 필드, 분봉 누적거래량(`AccumulatedVolume`) 필드
 - 추가: | ka10039 | 증권사별매매상위요청 응답에 순매수금액·매수금액·매도금액 필드
 - 추가: | ka10063 | 장중투자자별매매요청 응답에 순매수금액·매수금액·매도금액 및 증감 필드
 - 추가: | ka40006 | ETF시간대별추이요청 응답에 종목명·ETF대상지수명·원주가격·ETF/ETN과세유형 필드
@@ -446,7 +463,7 @@ var results = await Task.WhenAll(tasks);
 - 추가: | ka10173 | 조건검색 실시간 수신값에 거래소구분(9081) 필드
 - 추가: `KiwoomEtfManagementCompany` SOL(3048), HANARO(3257) / `KiwoomStockInfoInvestorType` 사모펀드(3100) / `KiwoomStockInfoMarketType3` 인프라투융자, 신주인수권증서, ETN, 손실제한 ETN, 금현물, 변동성 ETN / `KiwoomAccountMarketDealType` KRX금현물(5)
 - 변경: | ka10086 | 일별주가요청 표시구분(`KiwoomMarketConditionAmountQuantityType2`) 값을 명세대로 수정 (수량 0, 금액 1)
-- 변경: | ka30005 | ELW조건검색요청 권리구분을 명세대로 1자리(0~7)로 전송
+- 변경: | ka30005 | ELW조건검색요청 권리구분을 명세대로 1자리(0\~7)로 전송
 - 변경: | kt00008 | 계좌별익일결제예정내역요청 응답 목록 키를 `acnt_nxdy_setl_frcs_prps_array`로 수정 (목록이 비어 있던 문제)
 - 변경: | ka10172 | 조건검색 요청 일반 결과가 `OnConditionSearchRequestReceived` 이벤트로 전달되지 않던 문제 수정
 - 변경: 실시간 VI발동구분(9068)에 VI연장(4), 장운영구분(215)에 KRX 애프터마켓 시작·종료 등 설명 갱신
