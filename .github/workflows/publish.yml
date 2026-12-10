@@ -48,8 +48,12 @@ jobs:
       - name: Test (offline)
         run: dotnet test KiwoomRestApi.Net.Tests/KiwoomRestApi.Net.Tests.csproj -c Release --filter "FullyQualifiedName~KiwoomRestApiClientOfflineTests"
 
+      # csproj의 GeneratePackageOnBuild와 dotnet pack이 겹치면 깨끗한 환경에서 NU5026이 나므로 빌드와 패키징을 나눔
+      - name: Build
+        run: dotnet build KiwoomRestApi.Net/KiwoomRestApi.Net.csproj -c Release -p:ContinuousIntegrationBuild=true -p:GeneratePackageOnBuild=false
+
       - name: Pack
-        run: dotnet pack KiwoomRestApi.Net/KiwoomRestApi.Net.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true
+        run: dotnet pack KiwoomRestApi.Net/KiwoomRestApi.Net.csproj -c Release --no-build -o artifacts
 
       - name: NuGet login (OIDC → 1시간짜리 임시 API 키)
         uses: NuGet/login@v1
