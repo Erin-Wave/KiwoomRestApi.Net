@@ -353,7 +353,7 @@
         <div class="feature-card">
             <div class="feature-icon icon-green">&#128230;</div>
             <h3>Comprehensive Coverage</h3>
-            <p>계정 정보, 차트, 주문, WebSocket 실시간 데이터 등 190개 이상의 API를 지원합니다.</p>
+            <p>국내주식·미국주식의 계좌, 차트, 주문, 예약·소수점 매매, WebSocket 실시간 데이터 등 380개 이상의 API를 지원합니다.</p>
         </div>
         <div class="feature-card">
             <div class="feature-icon icon-orange">&#128209;</div>
@@ -381,16 +381,16 @@
 <!-- API Coverage -->
 <div class="section">
     <h2>API Coverage</h2>
-    <p class="subtitle">16개 카테고리에 걸쳐 190개 이상의 API 메서드를 제공합니다.</p>
+    <p class="subtitle">국내주식 17개, 미국주식 11개 카테고리에 걸쳐 380개 이상의 API 메서드를 제공합니다.</p>
     <div class="coverage-grid">
         <div class="coverage-item"><div class="count">33</div><div class="label">Account</div></div>
-        <div class="coverage-item"><div class="count">21</div><div class="label">Chart</div></div>
-        <div class="coverage-item"><div class="count">31</div><div class="label">StockInfo</div></div>
-        <div class="coverage-item"><div class="count">25</div><div class="label">MarketCondition</div></div>
-        <div class="coverage-item"><div class="count">23</div><div class="label">RankingInfo</div></div>
+        <div class="coverage-item"><div class="count">27</div><div class="label">Chart</div></div>
+        <div class="coverage-item"><div class="count">33</div><div class="label">StockInfo</div></div>
+        <div class="coverage-item"><div class="count">28</div><div class="label">MarketCondition</div></div>
+        <div class="coverage-item"><div class="count">28</div><div class="label">RankingInfo</div></div>
         <div class="coverage-item"><div class="count">11</div><div class="label">ELW</div></div>
         <div class="coverage-item"><div class="count">9</div><div class="label">ETF</div></div>
-        <div class="coverage-item"><div class="count">8</div><div class="label">Order</div></div>
+        <div class="coverage-item"><div class="count">13</div><div class="label">Order</div></div>
     </div>
 </div>
 
@@ -404,17 +404,12 @@
 
     <h3 style="font-size:15px; font-weight:600; margin-bottom:12px;">2. Basic Usage</h3>
     <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Clients;
-<span class="kw">using</span> KiwoomRestApi.Net.Enums.StockInfo;
 
 <span class="cm">// 클라이언트 생성</span>
 <span class="kw">var</span> client = KiwoomRestApiClient.<span class="fn">Create</span>(<span class="str">"YOUR_APP_KEY"</span>, <span class="str">"YOUR_SECRET_KEY"</span>, isMock: <span class="kw">true</span>);
 
 <span class="cm">// 삼성전자 주식 정보 가져오기</span>
-<span class="kw">var</span> stockInfo = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(
-    stockCode: <span class="str">"005930"</span>,
-    date: DateTime.Today,
-    marginLoanType: KiwoomStockInfoMarginLoanType.Loan
-);
+<span class="kw">var</span> stockInfo = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(stockCode: <span class="str">"005930"</span>);
 
 <span class="kw">if</span> (stockInfo.IsSuccess)
 {

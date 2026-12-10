@@ -43,11 +43,7 @@ Install-Package KiwoomRestApi.Net
 ### Q4: How do I get stock information?
 **A:** Use the StockInfo client:
 ```csharp
-var stockInfo = await client.StockInfo.GetStockInfoAsync(
-    stockCode: "005930",
-    date: DateTime.Today,
-    marginLoanType: KiwoomStockInfoMarginLoanType.Loan
-);
+var stockInfo = await client.StockInfo.GetStockInfoAsync(stockCode: "005930");
 ```
 
 ### Q5: How do I handle pagination for large data sets?
@@ -62,13 +58,13 @@ do {
 ```
 
 ### Q6: Can I make multiple API calls simultaneously?
-**A:** Yes, the library is fully async. However, be aware of Kiwoom's rate limits:
+**A:** Yes, the library is fully async. However, be aware of Kiwoom's rate limits (see Q19):
 ```csharp
 var tasks = new[]
 {
-    client.StockInfo.GetStockInfoAsync("005930", DateTime.Today),
-    client.StockInfo.GetStockInfoAsync("000660", DateTime.Today),
-    client.StockInfo.GetStockInfoAsync("035420", DateTime.Today)
+    client.StockInfo.GetStockInfoAsync("005930"),
+    client.StockInfo.GetStockInfoAsync("000660"),
+    client.StockInfo.GetStockInfoAsync("035420")
 };
 
 var results = await Task.WhenAll(tasks);
@@ -200,7 +196,12 @@ if (!result.IsSuccess) {
 ```
 
 ### Q19: What should I do when I get rate limited?
-**A:** Implement exponential backoff:
+**A:** Kiwoom limits calls per account (token). As of the December 2026 API guide:
+- Default: 5 calls/sec per TR (including order TRs)
+- 1 call/sec (31 TRs, since 2026-11-12): account TRs kt00001–kt00018, reservation queries kt03317·kt03318, fractional queries ka14640·kt14404–kt14407·kt14430·kt14641, gold spot account TRs, ka00190·ka00196·ka04196
+- 3 calls/sec (51 market data/chart TRs, temporary since 2026-12-09): chart TRs (ka10079–ka10083, ka11079–ka11094, ka2000x, ka5008x …), ka10086, investor/institution TRs, order book/trade TRs, etc.
+
+The limit for each TR is shown as "TR 호출 한도" in the Kiwoom API guide. Space out your calls accordingly, and implement exponential backoff:
 ```csharp
 int retryCount = 0;
 int maxRetries = 3;

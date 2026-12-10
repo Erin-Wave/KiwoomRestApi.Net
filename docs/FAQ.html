@@ -359,7 +359,11 @@
                 <h3>API 호출 속도 제한이 있나요?</h3>
             </div>
             <div class="faq-answer">
-                <p>키움 REST API에는 초당 호출 횟수 제한이 있습니다. 제한을 초과하면 에러가 반환됩니다.</p>
+                <p>키움 REST API에는 계좌(토큰)별 초당 호출 횟수 제한이 있습니다. 제한을 초과하면 에러가 반환됩니다. 2026년 12월 API 가이드 기준:</p>
+                <p>&bull; 기본: TR별 초당 5회 (주문 TR 포함)<br>
+                   &bull; 초당 1회 (31개, 2026.11.12~): 계좌 TR kt00001~kt00018, 예약 조회 kt03317·kt03318, 소수점 조회 ka14640·kt14404~kt14407·kt14430·kt14641, 금현물 계좌 TR, ka00190·ka00196·ka04196<br>
+                   &bull; 초당 3회 (51개, 2026.12.09~ 일시 감축): 차트 TR(ka10079~ka10083, ka11079~ka11094, ka2000x, ka5008x 등), 일별주가 ka10086, 투자자·기관 TR, 호가·체결 TR 등</p>
+                <p>TR별 한도는 키움 API 가이드의 'TR 호출 한도'에서 확인할 수 있습니다.</p>
                 <p><code>PagingDelay</code> 속성을 사용하여 페이지네이션 시 자동으로 지연을 줄 수 있습니다:</p>
                 <div class="code-block"><code>client.PagingDelay = 1000; <span style="color:#6a9955">// 페이지 간 1초 지연</span></code></div>
             </div>
@@ -373,10 +377,10 @@
             <div class="faq-answer">
                 <p>모든 API 파라미터는 타입 안전한 Enum으로 제공됩니다. 각 API 메서드의 파라미터에 맞는 Enum을 사용하면 됩니다:</p>
                 <div class="code-block"><code><span style="color:#6a9955">/* 각 네임스페이스별 Enum */</span>
-<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.Account;
-<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.StockInfo;
-<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.Order;
-<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.Chart;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Account;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.StockInfo;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Order;
+<span style="color:#3651d4">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Chart;
 <span style="color:#6a9955">// ... 기타</span></code></div>
                 <p>전체 Enum 목록은 <a href="api-reference.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dashed var(--accent);">API Reference</a>의 Enums 섹션에서 확인할 수 있습니다.</p>
             </div>

@@ -347,14 +347,8 @@
 
         <h3>Getting Stock Information</h3>
         <p class="desc">삼성전자(005930)의 기본 주식 정보를 가져와 보겠습니다:</p>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.StockInfo;
-
-<span class="cm">// 삼성전자(005930) 주식 정보 가져오기</span>
-<span class="kw">var</span> stockInfo = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(
-    stockCode: <span class="str">"005930"</span>,
-    date: DateTime.Today,
-    marginLoanType: KiwoomStockInfoMarginLoanType.Loan
-);
+        <div class="code-block"><code><span class="cm">// 삼성전자(005930) 주식 정보 가져오기</span>
+<span class="kw">var</span> stockInfo = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(stockCode: <span class="str">"005930"</span>);
 
 <span class="kw">if</span> (stockInfo.IsSuccess)
 {
@@ -391,7 +385,7 @@
         </div>
 
         <h3>Getting Account Balance</h3>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.Account;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Account;
 
 <span class="cm">// 평가 잔고 가져오기</span>
 <span class="kw">var</span> balances = <span class="kw">await</span> client.Account.<span class="fn">GetEvaluationBalancesAsync</span>(
@@ -462,7 +456,7 @@
 }</code></div>
 
         <h3>Ranking Information</h3>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.RankingInfo;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.RankingInfo;
 
 <span class="cm">// 상위 상승종 가져오기</span>
 <span class="kw">var</span> gainers = <span class="kw">await</span> client.RankingInfo.<span class="fn">GetChangeRateTopsAsync</span>(
@@ -521,7 +515,7 @@
         </div>
 
         <h3>Placing Orders</h3>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.Order;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Order;
 
 <span class="cm">// 매수 주문 예제 (시장가)</span>
 <span class="kw">var</span> buyOrder = <span class="kw">await</span> client.Order.<span class="fn">PlaceOrderAsync</span>(
@@ -591,7 +585,7 @@
 
         <h3>Basic Charts</h3>
         <p class="desc">다양한 주기의 차트 데이터를 조회할 수 있습니다:</p>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.Chart;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Chart;
 
 <span class="kw">var</span> stockCode = <span class="str">"005930"</span>;
 <span class="kw">var</span> date = <span class="kw">new</span> DateTime(<span class="str">2026</span>, <span class="str">3</span>, <span class="str">1</span>);
@@ -632,7 +626,7 @@
     KiwoomChartIndustryCode.Kospi200, <span class="str">15</span>, date);</code></div>
 
         <h3>Gold Spot Charts</h3>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.Chart;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Chart;
 
 <span class="cm">// 금현물 틱 차트</span>
 <span class="kw">var</span> goldTick = <span class="kw">await</span> client.Chart.<span class="fn">GetGoldSpotTickChartsAsync</span>(
@@ -756,8 +750,8 @@ client.ContYn = <span class="kw">false</span>;
 client.NextKey = <span class="str">""</span>;</code></div>
 
         <h3>Gold Spot Trading</h3>
-        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.Order;
-<span class="kw">using</span> KiwoomRestApi.Net.Enums.Chart;
+        <div class="code-block"><code><span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Order;
+<span class="kw">using</span> KiwoomRestApi.Net.Enums.DomesticStock.Chart;
 
 <span class="cm">// 금현물 매수 주문</span>
 <span class="kw">var</span> goldBuy = <span class="kw">await</span> client.Order.<span class="fn">GoldSpotPlaceOrderAsync</span>(
@@ -794,11 +788,7 @@ client.NextKey = <span class="str">""</span>;</code></div>
         <h3>Handling API Errors</h3>
         <div class="code-block"><code><span class="kw">try</span>
 {
-    <span class="kw">var</span> result = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(
-        stockCode: <span class="str">"005930"</span>,
-        date: DateTime.Today,
-        marginLoanType: KiwoomStockInfoMarginLoanType.Loan
-    );
+    <span class="kw">var</span> result = <span class="kw">await</span> client.StockInfo.<span class="fn">GetStockInfoAsync</span>(stockCode: <span class="str">"005930"</span>);
 
     <span class="kw">if</span> (!result.IsSuccess)
     {

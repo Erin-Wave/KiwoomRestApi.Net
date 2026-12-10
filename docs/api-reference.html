@@ -141,6 +141,9 @@
         .tag-shortsale { background: #fef3c7; color: #b45309; }
         .tag-theme { background: #fce7f3; color: #be185d; }
         .tag-watchlist { background: #fdf4ff; color: #a21caf; }
+        .tag-fractional { background: #f0f9ff; color: #0369a1; }
+        .api-card .obsolete-badge { margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: #fef2f2; color: #dc2626; font-size: 11px; font-weight: 600; vertical-align: middle; }
+        .info-box.obsolete-box { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
         .tag-websocket { background: #e0e7ff; color: #4338ca; }
         .tag-model { background: #f1f5f9; color: #475569; }
         .tag-usstock { background: #ecfeff; color: #0e7490; }
@@ -356,19 +359,20 @@
         <div class="sidebar-section-label">API Reference</div>
         <a href="#oauth">OAuth <span class="badge">2</span></a>
         <a href="#account">Account <span class="badge">33</span></a>
-        <a href="#chart">Chart <span class="badge">21</span></a>
+        <a href="#chart">Chart <span class="badge">27</span></a>
         <a href="#creditorder">CreditOrder <span class="badge">4</span></a>
         <a href="#elw">ELW <span class="badge">11</span></a>
         <a href="#etf">ETF <span class="badge">9</span></a>
         <a href="#foreigninstitution">ForeignInstitution <span class="badge">4</span></a>
         <a href="#industry">Industry <span class="badge">6</span></a>
-        <a href="#stockinfo">StockInfo <span class="badge">31</span></a>
-        <a href="#marketcondition">MarketCondition <span class="badge">25</span></a>
-        <a href="#order">Order <span class="badge">8</span></a>
-        <a href="#rankinginfo">RankingInfo <span class="badge">23</span></a>
+        <a href="#stockinfo">StockInfo <span class="badge">33</span></a>
+        <a href="#marketcondition">MarketCondition <span class="badge">28</span></a>
+        <a href="#fractional">Fractional <span class="badge">10</span></a>
+        <a href="#order">Order <span class="badge">13</span></a>
+        <a href="#rankinginfo">RankingInfo <span class="badge">28</span></a>
         <a href="#securitieslending">SecuritiesLending <span class="badge">4</span></a>
         <a href="#shortsale">ShortSale <span class="badge">1</span></a>
-        <a href="#theme">Theme <span class="badge">2</span></a>
+        <a href="#theme">Theme <span class="badge">5</span></a>
         <a href="#watchlist">Watchlist <span class="badge">2</span></a>
         <a href="#websocket">WebSocket <span class="badge">7</span></a>
     </div>
@@ -381,14 +385,15 @@
         <a href="#etf-enums">ETF Enums <span class="badge">6</span></a>
         <a href="#foreigninstitution-enums">ForeignInstitution Enums <span class="badge">4</span></a>
         <a href="#industry-enums">Industry Enums <span class="badge">5</span></a>
-        <a href="#stockinfo-enums">StockInfo Enums <span class="badge">31</span></a>
+        <a href="#stockinfo-enums">StockInfo Enums <span class="badge">37</span></a>
         <a href="#marketcondition-enums">MarketCondition Enums <span class="badge">13</span></a>
-        <a href="#order-enums">Order Enums <span class="badge">5</span></a>
-        <a href="#rankinginfo-enums">RankingInfo Enums <span class="badge">29</span></a>
+        <a href="#fractional-enums">Fractional Enums <span class="badge">5</span></a>
+        <a href="#order-enums">Order Enums <span class="badge">10</span></a>
+        <a href="#rankinginfo-enums">RankingInfo Enums <span class="badge">35</span></a>
         <a href="#securitieslending-enums">SecuritiesLending Enums <span class="badge">1</span></a>
         <a href="#shortsale-enums">ShortSale Enums <span class="badge">1</span></a>
         <a href="#theme-enums">Theme Enums <span class="badge">3</span></a>
-        <a href="#websocket-enums">WebSocket Enums <span class="badge">2</span></a>
+        <a href="#websocket-enums">WebSocket Enums <span class="badge">3</span></a>
     </div>
     <div class="sidebar-section">
         <div class="sidebar-section-label">UsStock API Reference</div>
@@ -396,10 +401,10 @@
         <a href="#usstock-chart">UsStock Chart <span class="badge">7</span></a>
         <a href="#usstock-exchange">UsStock Exchange <span class="badge">3</span></a>
         <a href="#usstock-industry">UsStock Industry <span class="badge">2</span></a>
-        <a href="#usstock-info">UsStock Info <span class="badge">33</span></a>
+        <a href="#usstock-info">UsStock Info <span class="badge">34</span></a>
         <a href="#usstock-investmentinfo">UsStock InvestmentInfo <span class="badge">1</span></a>
         <a href="#usstock-marketcondition">UsStock MarketCondition <span class="badge">5</span></a>
-        <a href="#usstock-order">UsStock Order <span class="badge">5</span></a>
+        <a href="#usstock-order">UsStock Order <span class="badge">10</span></a>
         <a href="#usstock-rankinginfo">UsStock RankingInfo <span class="badge">35</span></a>
         <a href="#usstock-watchlist">UsStock Watchlist <span class="badge">2</span></a>
         <a href="#usstock-websocket">UsStock WebSocket <span class="badge">7</span></a>
@@ -408,11 +413,12 @@
         <div class="sidebar-section-label">UsStock Enums</div>
         <a href="#usstock-account-enums">UsStock Account Enums <span class="badge">8</span></a>
         <a href="#usstock-chart-enums">UsStock Chart Enums <span class="badge">1</span></a>
+        <a href="#usstock-exchange-enums">UsStock Exchange Enums <span class="badge">1</span></a>
         <a href="#usstock-industry-enums">UsStock Industry Enums <span class="badge">2</span></a>
-        <a href="#usstock-info-enums">UsStock Info Enums <span class="badge">20</span></a>
+        <a href="#usstock-info-enums">UsStock Info Enums <span class="badge">21</span></a>
         <a href="#usstock-investmentinfo-enums">UsStock InvestmentInfo Enums <span class="badge">1</span></a>
         <a href="#usstock-marketcondition-enums">UsStock MarketCondition Enums <span class="badge">1</span></a>
-        <a href="#usstock-order-enums">UsStock Order Enums <span class="badge">2</span></a>
+        <a href="#usstock-order-enums">UsStock Order Enums <span class="badge">7</span></a>
         <a href="#usstock-rankinginfo-enums">UsStock RankingInfo Enums <span class="badge">18</span></a>
         <a href="#usstock-websocket-enums">UsStock WebSocket Enums <span class="badge">1</span></a>
     </div>
@@ -531,7 +537,7 @@
         <p class="desc">
             국내 주식 계좌 관련 API입니다. 잔고 조회, 주문 체결, 손익 분석, 예수금 조회 등을 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockAccount</code><br>
-            접근: <code>client.Account</code>
+            접근: <code>client.DomesticStock.Account</code>
         </p>
 
         <!-- ka01690 -->
@@ -948,6 +954,7 @@
         <span class="ptype">string</span> <span class="pname">stockCode</span> = "",
         <span class="ptype">string</span> <span class="pname">currencyCode</span> = "",
         <span class="ptype">string</span> <span class="pname">foreignStockExchangeCode</span> = "",
+        <a href="#enum-KiwoomAccountQuerySortType" class="enum-link">KiwoomAccountQuerySortType</a>? <span class="pname">sortType</span> = null,
         <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
@@ -959,6 +966,7 @@
                     <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>종목코드</td></tr>
                     <tr><td><code>currencyCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>통화코드</td></tr>
                     <tr><td><code>foreignStockExchangeCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>해외거래소코드</td></tr>
+                    <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomAccountQuerySortType" class="enum-link">KiwoomAccountQuerySortType</a>?</td><td><span class="optional">Optional</span></td><td>조회정렬구분 (미입력시 과거거래순)</td></tr>
                 </tbody></table></div></div>
         </div>
 
@@ -1170,7 +1178,7 @@
             <h2>Account Enums</h2>
             <span class="tag tag-account">22 enums</span>
         </div>
-        <p class="desc">Account API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Account</code></p>
+        <p class="desc">Account API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Account</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomAccountQueryType" class="enum-anchor"><td><code>KiwoomAccountQueryType</code></td><td>전체종목구분</td><td><code>All</code>(0) 전체 &middot; <code>Stock</code>(1) 종목</td></tr>
@@ -1187,13 +1195,14 @@
             <tr id="enum-KiwoomAccountOrderQueryType2" class="enum-anchor"><td><code>KiwoomAccountOrderQueryType2</code></td><td>조회구분 (순서)</td><td><code>OrderSequence</code>(1) 주문순 &middot; <code>ReverseOrder</code>(2) 역순</td></tr>
             <tr id="enum-KiwoomAccountOrderTradeQueryType" class="enum-anchor"><td><code>KiwoomAccountOrderTradeQueryType</code></td><td>조회구분</td><td><code>All</code>(0) 전체 &middot; <code>Trade</code>(1) 체결</td></tr>
             <tr id="enum-KiwoomAccountMarketType" class="enum-anchor"><td><code>KiwoomAccountMarketType</code></td><td>시장구분</td><td><code>All</code>(0) 전체 &middot; <code>Kospi</code>(1) 코스피 &middot; <code>Kosdaq</code>(2) 코스닥 &middot; <code>Otcbb</code>(3) OTCBB &middot; <code>Ecn</code>(4) ECN</td></tr>
-            <tr id="enum-KiwoomAccountMarketDealType" class="enum-anchor"><td><code>KiwoomAccountMarketDealType</code></td><td>시장거래구분</td><td><code>All</code>("%") 전체 &middot; <code>Kospi</code>("1") 코스피 &middot; <code>Kosdaq</code>("0") 코스닥</td></tr>
+            <tr id="enum-KiwoomAccountMarketDealType" class="enum-anchor"><td><code>KiwoomAccountMarketDealType</code></td><td>시장거래구분</td><td><code>All</code>("%") 전체 &middot; <code>Kospi</code>("1") 코스피 &middot; <code>Kosdaq</code>("0") 코스닥 &middot; <code>GoldSpot</code>("5") KRX금현물 (금현물 주문체결전체조회, 금현물 미체결조회용)</td></tr>
             <tr id="enum-KiwoomAccountDepositQueryType" class="enum-anchor"><td><code>KiwoomAccountDepositQueryType</code></td><td>예수금 조회구분</td><td><code>Normal</code>(2) 일반조회 &middot; <code>Estimated</code>(3) 추정조회</td></tr>
             <tr id="enum-KiwoomAccountEvaluationBalanceQueryType" class="enum-anchor"><td><code>KiwoomAccountEvaluationBalanceQueryType</code></td><td>잔고 조회구분</td><td><code>Aggregate</code>(1) 합산 &middot; <code>Individual</code>(2) 개별</td></tr>
             <tr id="enum-KiwoomAccountCashCreditType" class="enum-anchor"><td><code>KiwoomAccountCashCreditType</code></td><td>현금신용구분</td><td><code>All</code>(0) 전체 &middot; <code>CashOnly</code>(1) 현금매매만 &middot; <code>CreditOnly</code>(2) 신용매매만</td></tr>
             <tr id="enum-KiwoomAccountOddLotType" class="enum-anchor"><td><code>KiwoomAccountOddLotType</code></td><td>단주구분</td><td><code>TodayBuyTodaySell</code>(1) 당일매수에 대한 당일매도 &middot; <code>TodaySellAll</code>(2) 당일매도 전체</td></tr>
             <tr id="enum-KiwoomAccountGoodsType" class="enum-anchor"><td><code>KiwoomAccountGoodsType</code></td><td>상품구분</td><td><code>All</code>(0) 전체 &middot; <code>DomesticStock</code>(1) 국내주식 &middot; <code>Fund</code>(2) 수익증권 &middot; <code>ForeignStock</code>(3) 해외주식 &middot; <code>FinancialProduct</code>(4) 금융상품</td></tr>
             <tr id="enum-KiwoomAccountMarginReductionApplyType" class="enum-anchor"><td><code>KiwoomAccountMarginReductionApplyType</code></td><td>증거금감면적용구분</td><td><code>Normal</code>(0) 일반 &middot; <code>Reduction60Percent</code>(1) 60%감면</td></tr>
+            <tr id="enum-KiwoomAccountQuerySortType" class="enum-anchor"><td><code>KiwoomAccountQuerySortType</code></td><td>조회정렬구분</td><td><code>Recent</code>(1) 최근거래순 &middot; <code>Past</code>(2) 과거거래순</td></tr>
         </tbody></table></div>
     </div>
 
@@ -1208,7 +1217,7 @@
         <p class="desc">
             주식, 업종, 금현물 차트 관련 API입니다. 틱/분봉/일봉/주봉/월봉/년봉 차트와 투자자별 매매 차트를 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockChart</code><br>
-            접근: <code>client.Chart</code>
+            접근: <code>client.DomesticStock.Chart</code>
         </p>
 
         <!-- Stock Charts -->
@@ -1389,6 +1398,140 @@
                     <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
                     <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>기준일자</td></tr>
                     <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td>수정주가반영여부</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11079 GetRegularMarketTickChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11079</span><h3>GetRegularMarketTickChartsAsync</h3></div>
+            <p class="api-desc">주식틱차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketTickCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketTickChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">int</span> <span class="pname">tickCount</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketTickChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>tickCount</code></td><td><code>int</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11080 GetRegularMarketMinuteChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11080</span><h3>GetRegularMarketMinuteChartsAsync</h3></div>
+            <p class="api-desc">주식분봉차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketMinuteCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketMinuteChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">int</span> <span class="pname">tickCount</span>,
+        <span class="ptype">DateTime</span> <span class="pname">date</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketMinuteChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>tickCount</code></td><td><code>int</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11081 GetRegularMarketDailyChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11081</span><h3>GetRegularMarketDailyChartsAsync</h3></div>
+            <p class="api-desc">주식일봉차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketDailyCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketDailyChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">DateTime</span> <span class="pname">date</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketDailyChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11082 GetRegularMarketWeeklyChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11082</span><h3>GetRegularMarketWeeklyChartsAsync</h3></div>
+            <p class="api-desc">주식주봉차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketWeeklyCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketWeeklyChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">DateTime</span> <span class="pname">date</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketWeeklyChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11083 GetRegularMarketMonthlyChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11083</span><h3>GetRegularMarketMonthlyChartsAsync</h3></div>
+            <p class="api-desc">주식월봉차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketMonthlyCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketMonthlyChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">DateTime</span> <span class="pname">date</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketMonthlyChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11094 GetRegularMarketYearlyChartsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11094</span><h3>GetRegularMarketYearlyChartsAsync</h3></div>
+            <p class="api-desc">주식년봉차트정규장조회요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomChartGetRegularMarketYearlyCharts</span>&gt;&gt;
+    <span class="mname">GetRegularMarketYearlyChartsAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">DateTime</span> <span class="pname">date</span>,
+        <span class="ptype">bool</span> <span class="pname">isUpdateStockPrice</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간 자동 페이지네이션: <code>GetRegularMarketYearlyChartsByRangeAsync</code> 메서드로 시작일~종료일 범위 자동 조회 가능
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td></td></tr>
+                    <tr><td><code>isUpdateStockPrice</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td></td></tr>
                 </tbody></table></div></div>
         </div>
 
@@ -1674,7 +1817,7 @@
             <h2>Chart Enums</h2>
             <span class="tag tag-chart">7 enums</span>
         </div>
-        <p class="desc">Chart API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Chart</code></p>
+        <p class="desc">Chart API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Chart</code> (<code>KiwoomGoldSpotStockCode</code>는 <code>KiwoomRestApi.Net.Enums</code>)</p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomChartAdjustedPriceType" class="enum-anchor"><td><code>KiwoomChartAdjustedPriceType</code></td><td>수정주가구분 [Flags]</td><td><code>PaidInIncrease</code>(1) 유상증자 &middot; <code>BonusIssue</code>(2) 무상증자 &middot; <code>ExDividend</code>(4) 배당락 &middot; <code>StockSplit</code>(8) 액면분할 &middot; <code>ReverseStockSplit</code>(16) 액면병합 &middot; <code>Merger</code>(32) 기업합병 &middot; <code>CapitalReduction</code>(64) 감자 &middot; <code>ExRights</code>(256) 권리락</td></tr>
@@ -1698,7 +1841,7 @@
         <p class="desc">
             신용 매수/매도 주문 및 정정, 취소 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockCreditOrder</code><br>
-            접근: <code>client.CreditOrder</code>
+            접근: <code>client.DomesticStock.CreditOrder</code>
         </p>
 
         <!-- kt10006 PlaceBuyOrderAsync -->
@@ -1811,11 +1954,11 @@
             <h2>CreditOrder Enums</h2>
             <span class="tag tag-creditorder">3 enums</span>
         </div>
-        <p class="desc">CreditOrder API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.CreditOrder</code></p>
+        <p class="desc">CreditOrder API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.CreditOrder</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomCreditOrderDomesticStockExchangeType" class="enum-anchor"><td><code>KiwoomCreditOrderDomesticStockExchangeType</code></td><td>국내거래소구분</td><td><code>Krx</code>("KRX") KRX &middot; <code>Nxt</code>("NXT") NXT &middot; <code>Sor</code>("SOR") SOR</td></tr>
-            <tr id="enum-KiwoomCreditOrderTransactionType" class="enum-anchor"><td><code>KiwoomCreditOrderTransactionType</code></td><td>매매구분</td><td><code>Normal</code>(0) 보통 &middot; <code>Market</code>(3) 시장가 &middot; <code>ConditionalLimit</code>(5) 조건부지정가 &middot; <code>BestLimit</code>(6) 최유리지정가 &middot; <code>HighestPriority</code>(7) 최우선지정가 &middot; <code>NormalIOC</code>(10) 보통(IOC) &middot; <code>MarketIOC</code>(13) 시장가(IOC) &middot; <code>BestIOC</code>(16) 최유리(IOC) &middot; <code>NormalFOK</code>(20) 보통(FOK) &middot; <code>MarketFOK</code>(23) 시장가(FOK) &middot; <code>BestFOK</code>(26) 최유리(FOK) &middot; <code>StopLimit</code>(28) 스톱지정가 &middot; <code>MidPrice</code>(29) 중간가 &middot; <code>MidPriceIOC</code>(30) 중간가(IOC) &middot; <code>MidPriceFOK</code>(31) 중간가(FOK) &middot; <code>BeforeOpen</code>(61) 장시작전시간외 &middot; <code>AfterMarketSinglePrice</code>(62) 시간외단일가 &middot; <code>AfterMarketClosing</code>(81) 장마감후시간외</td></tr>
+            <tr id="enum-KiwoomCreditOrderTransactionType" class="enum-anchor"><td><code>KiwoomCreditOrderTransactionType</code></td><td>매매구분</td><td><code>Normal</code>(0) 보통 &middot; <code>Market</code>(3) 시장가 &middot; <code>ConditionalLimit</code>(5) 조건부지정가 &middot; <code>BestLimit</code>(6) 최유리지정가 &middot; <code>HighestPriority</code>(7) 최우선지정가 &middot; <code>NormalIOC</code>(10) 보통(IOC) &middot; <code>MarketIOC</code>(13) 시장가(IOC) &middot; <code>BestIOC</code>(16) 최유리(IOC) &middot; <code>NormalFOK</code>(20) 보통(FOK) &middot; <code>MarketFOK</code>(23) 시장가(FOK) &middot; <code>BestFOK</code>(26) 최유리(FOK) &middot; <code>StopLimit</code>(28) 스톱지정가 &middot; <code>MidPrice</code>(29) 중간가 &middot; <code>MidPriceIOC</code>(30) 중간가(IOC) &middot; <code>MidPriceFOK</code>(31) 중간가(FOK) &middot; <code>NormalGTP</code>(40) 보통(GTP) - NXT 프리마켓 한정 &middot; <code>BestGTP</code>(46) 최유리(GTP) - NXT 프리마켓 한정 &middot; <code>HighestPriorityGTP</code>(47) 최우선(GTP) - NXT 프리마켓 한정 &middot; <code>BeforeOpen</code>(61) 장시작전시간외 &middot; <code>AfterMarketSinglePrice</code>(62) 시간외단일가 <em>(Obsolete)</em> &middot; <code>AfterMarketClosing</code>(81) 장마감후시간외</td></tr>
             <tr id="enum-KiwoomCreditOrderCreditTransactionType" class="enum-anchor"><td><code>KiwoomCreditOrderCreditTransactionType</code></td><td>신용거래구분</td><td><code>Loan</code>(33) 융자 &middot; <code>TotalLoan</code>(99) 융자합</td></tr>
         </tbody></table></div>
     </div>
@@ -1831,7 +1974,7 @@
         <p class="desc">
             ELW (주식워런트증권) 관련 API입니다. 민감도지표, 가격급등락, 괴리율, 조건검색, 순위 조회 등을 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockElw</code><br>
-            접근: <code>client.Elw</code>
+            접근: <code>client.DomesticStock.Elw</code>
         </p>
 
         <!-- ka10048 GetDailySensitivityIndicesAsync -->
@@ -2059,7 +2202,7 @@
             <h2>ELW Enums</h2>
             <span class="tag tag-elw">7 enums</span>
         </div>
-        <p class="desc">ELW API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Elw</code></p>
+        <p class="desc">ELW API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Elw</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomElwCompanyCode" class="enum-anchor"><td><code>KiwoomElwCompanyCode</code></td><td>발행사코드</td><td><code>All</code>("000000000000") 전체 &middot; <code>Kyobo</code>(1) 교보 &middot; <code>ShinhanInvestment</code>(2) 신한금융투자 &middot; <code>KoreaInvestment</code>(3) 한국투자증권 &middot; <code>Daishin</code>(4) 대신 &middot; <code>MiraeAsset</code>(5) 미래대우 &middot; <code>ShinYoung</code>(6) 신영 &middot; <code>NkInvestment</code>(12) NK투자증권 &middot; <code>KbInvestment</code>(17) KB증권</td></tr>
@@ -2083,7 +2226,7 @@
         <p class="desc">
             ETF (상장지수펀드) 관련 API입니다. 수익률, 종목정보, 일별추이, 전체시세, 시간대별 체결 등을 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockEtf</code><br>
-            접근: <code>client.Etf</code>
+            접근: <code>client.DomesticStock.Etf</code>
         </p>
 
         <!-- ka40001 GetProfitRatesAsync -->
@@ -2243,13 +2386,13 @@
             <h2>ETF Enums</h2>
             <span class="tag tag-etf">6 enums</span>
         </div>
-        <p class="desc">ETF API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Etf</code></p>
+        <p class="desc">ETF API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Etf</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomEtfPeriodType" class="enum-anchor"><td><code>KiwoomEtfPeriodType</code></td><td>기간</td><td><code>Week1</code>(0) 1주 &middot; <code>Month1</code>(1) 1달 &middot; <code>Month6</code>(2) 6개월 &middot; <code>Year1</code>(3) 1년</td></tr>
             <tr id="enum-KiwoomEtfTaxationType" class="enum-anchor"><td><code>KiwoomEtfTaxationType</code></td><td>과세여부</td><td><code>All</code>(0) 전체 &middot; <code>Taxable</code>(1) 과세 &middot; <code>NonTaxable</code>(2) 비과세</td></tr>
             <tr id="enum-KiwoomEtfTaxType" class="enum-anchor"><td><code>KiwoomEtfTaxType</code></td><td>과세유형</td><td><code>All</code>(0) 전체 &middot; <code>NonTaxable</code>(1) 비과세 &middot; <code>HoldingPeriodTax</code>(2) 보유기간과세 &middot; <code>CompanyType</code>(3) 회사형 &middot; <code>Foreign</code>(4) 외국 &middot; <code>NonTaxableOverseas</code>(5) 비과세해외(보유기간관세)</td></tr>
-            <tr id="enum-KiwoomEtfManagementCompany" class="enum-anchor"><td><code>KiwoomEtfManagementCompany</code></td><td>운용사</td><td><code>All</code>("0000") 전체 &middot; <code>KodexSamsung</code>(3020) KODEX (삼성) &middot; <code>KosefKiwoom</code>(3027) KOSEF (키움) &middot; <code>TigerMiraeAsset</code>(3191) TIGER (미래에셋) &middot; <code>KindexKoreaInvestment</code>(3228) KINDEX (한국투자) &middot; <code>KstarKb</code>(3023) KStar (KB) &middot; <code>ArirangHanwha</code>(3022) 아리랑 (한화) &middot; <code>Other</code>(9999) 기타운용사</td></tr>
+            <tr id="enum-KiwoomEtfManagementCompany" class="enum-anchor"><td><code>KiwoomEtfManagementCompany</code></td><td>운용사</td><td><code>All</code>("0000") 전체 &middot; <code>KodexSamsung</code>(3020) KODEX (삼성) &middot; <code>KosefKiwoom</code>(3027) KOSEF (키움) &middot; <code>TigerMiraeAsset</code>(3191) TIGER (미래에셋) &middot; <code>KindexKoreaInvestment</code>(3228) KINDEX (한국투자) &middot; <code>KstarKb</code>(3023) KStar (KB) &middot; <code>ArirangHanwha</code>(3022) 아리랑 (한화) &middot; <code>SolShinhan</code>(3048) SOL (신한자산운용) &middot; <code>HanaroNhAmundi</code>(3257) HANARO (NH아문디) &middot; <code>Other</code>(9999) 기타운용사</td></tr>
             <tr id="enum-KiwoomEtfNavChange" class="enum-anchor"><td><code>KiwoomEtfNavChange</code></td><td>NAV대비</td><td><code>All</code>(0) 전체 &middot; <code>NavGreaterThanPreviousDayClose</code>(1) NAV > 전일종가 &middot; <code>NavLessThanPreviousDayClose</code>(2) 전일종가 > NAV</td></tr>
             <tr id="enum-KiwoomEtfStockExchangeType" class="enum-anchor"><td><code>KiwoomEtfStockExchangeType</code></td><td>거래소구분</td><td><code>Krx</code>(1) KRX &middot; <code>Nxt</code>(2) NXT &middot; <code>Unified</code>(3) 통합</td></tr>
         </tbody></table></div>
@@ -2266,7 +2409,7 @@
         <p class="desc">
             기관/외국인 매매동향 및 금현물 투자자 현황 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockForeignInstitution</code><br>
-            접근: <code>client.ForeignInstitution</code>
+            접근: <code>client.DomesticStock.ForeignInstitution</code>
         </p>
 
         <!-- ka10008 GetStockForeignersAsync -->
@@ -2284,8 +2427,9 @@
 
         <!-- ka10009 GetStockInstitutionsAsync -->
         <div class="api-card">
-            <div class="api-card-header"><span class="api-id">ka10009</span><h3>GetStockInstitutionsAsync</h3></div>
+            <div class="api-card-header"><span class="api-id">ka10009</span><h3>GetStockInstitutionsAsync</h3><span class="obsolete-badge">Obsolete</span></div>
             <p class="api-desc">주식기관요청</p>
+            <div class="info-box obsolete-box">ka10009 TR은 2026-06-18에 삭제되었습니다. 기관 매매 정보는 MarketCondition.GetStockInstitutionTransactionTrendsAsync(ka10045)를 사용하세요.</div>
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomForeignInstitutionGetStockInstitutions</span>&gt;&gt;
     <span class="mname">GetStockInstitutionsAsync</span>(<span class="ptype">string</span> <span class="pname">stockCode</span>, <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
@@ -2342,7 +2486,7 @@
             <h2>ForeignInstitution Enums</h2>
             <span class="tag tag-foreigninstitution">4 enums</span>
         </div>
-        <p class="desc">ForeignInstitution API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.ForeignInstitution</code></p>
+        <p class="desc">ForeignInstitution API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.ForeignInstitution</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomForeignInstitutionStockExchangeType" class="enum-anchor"><td><code>KiwoomForeignInstitutionStockExchangeType</code></td><td>거래소구분</td><td><code>Krx</code>(1) KRX &middot; <code>Nxt</code>(2) NXT &middot; <code>Unified</code>(3) 통합</td></tr>
@@ -2363,7 +2507,7 @@
         <p class="desc">
             업종 관련 API입니다. 프로그램매매, 투자자순매수, 현재가, 주가, 지수, 일별가격 조회를 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockIndustry</code><br>
-            접근: <code>client.Industry</code>
+            접근: <code>client.DomesticStock.Industry</code>
         </p>
 
         <!-- ka10010 GetProgramTransactionInfoAsync -->
@@ -2478,7 +2622,7 @@
             <h2>Industry Enums</h2>
             <span class="tag tag-industry">5 enums</span>
         </div>
-        <p class="desc">Industry API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Industry</code></p>
+        <p class="desc">Industry API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Industry</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomIndustryMarketType" class="enum-anchor"><td><code>KiwoomIndustryMarketType</code></td><td>시장구분</td><td><code>Kospi</code>(0) 코스피 &middot; <code>Kosdaq</code>(1) 코스닥 &middot; <code>Kospi200</code>(2) 코스피200</td></tr>
@@ -2498,9 +2642,9 @@
             <span class="tag tag-stockinfo">종목정보</span>
         </div>
         <p class="desc">
-            종목정보 API입니다. 기본정보, 거래원, 체결, 신용매매, 신고저가, 상하한가, 프로그램매매, 투자자별 매매 등 31개 메서드를 지원합니다.<br>
+            종목정보 API입니다. 기본정보, 거래원, 체결, 신용매매, 신고저가, 상하한가, 프로그램매매, 투자자별 매매 등 33개 메서드를 지원합니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockInfo</code><br>
-            접근: <code>client.StockInfo</code>
+            접근: <code>client.DomesticStock.StockInfo</code>
         </p>
 
         <!-- ka00198 GetRealtimeStockRanksAsync -->
@@ -2520,6 +2664,22 @@
         <div class="api-card">
             <div class="api-card-header"><span class="api-id">ka10001</span><h3>GetStockInfoAsync</h3></div>
             <p class="api-desc">주식기본정보요청</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomStockInfoGetStockInfo</span>&gt;&gt;
+    <span class="mname">GetStockInfoAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드 (KRX:039490, NXT:039490_NX, SOR:039490_AL)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka10001 GetStockInfoAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka10001</span><h3>GetStockInfoAsync</h3><span class="obsolete-badge">Obsolete</span></div>
+            <p class="api-desc">주식기본정보요청</p>
+            <div class="info-box obsolete-box">ka10001 요청 명세에는 종목코드만 있습니다. GetStockInfoAsync(string stockCode, CancellationToken cancellationToken)을 사용하세요.</div>
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomStockInfoGetStockInfo</span>&gt;&gt;
     <span class="mname">GetStockInfoAsync</span>(<span class="ptype">string</span> <span class="pname">stockCode</span>, <span class="ptype">DateTime</span> <span class="pname">date</span>, <a href="#enum-KiwoomStockInfoMarginLoanType" class="enum-link">KiwoomStockInfoMarginLoanType</a> <span class="pname">marginLoanType</span>, <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
@@ -2779,22 +2939,22 @@
         <span class="ptype">bool</span> <span class="pname">isIncludeUpDown</span>,
         <a href="#enum-KiwoomStockInfoStockCondition" class="enum-link">KiwoomStockInfoStockCondition</a> <span class="pname">stockCondition</span>,
         <a href="#enum-KiwoomStockInfoCreditCondition" class="enum-link">KiwoomStockInfoCreditCondition</a> <span class="pname">creditCondition</span>,
-        <a href="#enum-KiwoomStockInfoPriceCondition" class="enum-link">KiwoomStockInfoPriceCondition</a> <span class="pname">transactionAmountCondition</span>,
+        <a href="#enum-KiwoomStockInfoTransactionAmountCondition" class="enum-link">KiwoomStockInfoTransactionAmountCondition</a> <span class="pname">transactionAmountCondition</span>,
         <a href="#enum-KiwoomStockInfoChangeCondition" class="enum-link">KiwoomStockInfoChangeCondition</a> <span class="pname">changeCondition</span>,
         <a href="#enum-KiwoomStockInfoStockExchangeType" class="enum-link">KiwoomStockInfoStockExchangeType</a> <span class="pname">stockExchangeType</span>,
         <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
-                <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomStockInfoChangeSortType" class="enum-link">KiwoomStockInfoChangeSortType</a></td><td><span class="required">Required</span></td><td>정렬구분</td></tr>
-                <tr><td><code>minVolume</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>최소거래량</td></tr>
-                <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomStockInfoMarketType" class="enum-link">KiwoomStockInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
-                <tr><td><code>isIncludeUpDown</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td>상하한포함여부</td></tr>
-                <tr><td><code>stockCondition</code></td><td><a href="#enum-KiwoomStockInfoStockCondition" class="enum-link">KiwoomStockInfoStockCondition</a></td><td><span class="required">Required</span></td><td>종목조건</td></tr>
-                <tr><td><code>creditCondition</code></td><td><a href="#enum-KiwoomStockInfoCreditCondition" class="enum-link">KiwoomStockInfoCreditCondition</a></td><td><span class="required">Required</span></td><td>신용조건</td></tr>
-                <tr><td><code>transactionAmountCondition</code></td><td><a href="#enum-KiwoomStockInfoPriceCondition" class="enum-link">KiwoomStockInfoPriceCondition</a></td><td><span class="required">Required</span></td><td>매매금구분</td></tr>
-                <tr><td><code>changeCondition</code></td><td><a href="#enum-KiwoomStockInfoChangeCondition" class="enum-link">KiwoomStockInfoChangeCondition</a></td><td><span class="required">Required</span></td><td>등락조건</td></tr>
-                <tr><td><code>stockExchangeType</code></td><td><a href="#enum-KiwoomStockInfoStockExchangeType" class="enum-link">KiwoomStockInfoStockExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
-            </tbody></table></div></div>
+                    <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomStockInfoChangeSortType" class="enum-link">KiwoomStockInfoChangeSortType</a></td><td><span class="required">Required</span></td><td>정렬구분</td></tr>
+                    <tr><td><code>minVolume</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>최소거래량</td></tr>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomStockInfoMarketType" class="enum-link">KiwoomStockInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
+                    <tr><td><code>isIncludeUpDown</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td>상하한포함여부</td></tr>
+                    <tr><td><code>stockCondition</code></td><td><a href="#enum-KiwoomStockInfoStockCondition" class="enum-link">KiwoomStockInfoStockCondition</a></td><td><span class="required">Required</span></td><td>종목조건</td></tr>
+                    <tr><td><code>creditCondition</code></td><td><a href="#enum-KiwoomStockInfoCreditCondition" class="enum-link">KiwoomStockInfoCreditCondition</a></td><td><span class="required">Required</span></td><td>신용조건</td></tr>
+                    <tr><td><code>transactionAmountCondition</code></td><td><a href="#enum-KiwoomStockInfoTransactionAmountCondition" class="enum-link">KiwoomStockInfoTransactionAmountCondition</a></td><td><span class="required">Required</span></td><td>매매금구분</td></tr>
+                    <tr><td><code>changeCondition</code></td><td><a href="#enum-KiwoomStockInfoChangeCondition" class="enum-link">KiwoomStockInfoChangeCondition</a></td><td><span class="required">Required</span></td><td>등락조건</td></tr>
+                    <tr><td><code>stockExchangeType</code></td><td><a href="#enum-KiwoomStockInfoStockExchangeType" class="enum-link">KiwoomStockInfoStockExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                </tbody></table></div></div>
         </div>
 
         <!-- ka10043 GetBrokerPriceAnalysesAsync -->
@@ -3118,6 +3278,21 @@
             </tbody></table></div></div>
         </div>
 
+        <!-- ka10103 GetStockMemosAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka10103</span><h3>GetStockMemosAsync</h3></div>
+            <p class="api-desc">종목메모 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomStockInfoGetStockMemos</span>&gt;&gt;
+    <span class="mname">GetStockMemosAsync</span>(
+        <span class="ptype">IEnumerable&lt;string&gt;</span> <span class="pname">stockCodes</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCodes</code></td><td><code>IEnumerable&lt;string&gt;</code></td><td><span class="required">Required</span></td><td>종목코드 목록 (6자리)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
     </div>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -3126,9 +3301,9 @@
     <div class="section" id="stockinfo-enums">
         <div class="section-header">
             <h2>StockInfo Enums</h2>
-            <span class="tag tag-stockinfo">31 enums</span>
+            <span class="tag tag-stockinfo">37 enums</span>
         </div>
-        <p class="desc">StockInfo API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.StockInfo</code></p>
+        <p class="desc">StockInfo API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.StockInfo</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomStockInfoQueryType" class="enum-anchor"><td><code>KiwoomStockInfoQueryType</code></td><td>구분</td><td><code>OneMinute</code>(1) 1분 &middot; <code>TenMinutes</code>(2) 10분 &middot; <code>OneHour</code>(3) 1시간 &middot; <code>DailyTotal</code>(4) 당일 누적 &middot; <code>ThirtySeconds</code>(5) 30초</td></tr>
@@ -3147,14 +3322,14 @@
             <tr id="enum-KiwoomStockInfoUnitType" class="enum-anchor"><td><code>KiwoomStockInfoUnitType</code></td><td>단위구분</td><td><code>One</code>(1) 단주 &middot; <code>Thousand</code>(1000) 천주</td></tr>
             <tr id="enum-KiwoomStockInfoTickMinuteType" class="enum-anchor"><td><code>KiwoomStockInfoTickMinuteType</code></td><td>틱분</td><td><code>Tick</code>(0) 틱 &middot; <code>Minute</code>(1) 분</td></tr>
             <tr id="enum-KiwoomStockInfoCreditStockGradeType" class="enum-anchor"><td><code>KiwoomStockInfoCreditStockGradeType</code></td><td>신용종목등급구분</td><td><code>All</code>("%") 전체 &middot; <code>A</code>("A") A군 &middot; <code>B</code>("B") B군 &middot; <code>C</code>("C") C군 &middot; <code>D</code>("D") D군 &middot; <code>E</code>("E") E군</td></tr>
-            <tr id="enum-KiwoomStockInfoInvestorType" class="enum-anchor"><td><code>KiwoomStockInfoInvestorType</code></td><td>투자자구분</td><td><code>FinancialInvestment</code>(1000) 금융투자 &middot; <code>Insurance</code>(2000) 보험 &middot; <code>InvestmentTrust</code>(3000) 투신 &middot; <code>Bank</code>(4000) 은행 &middot; <code>OtherFinancials</code>(5000) 기타금융 &middot; <code>PensionFund</code>(6000) 연기금 &middot; <code>Nation</code>(7000) 국가 &middot; <code>OtherCorporations</code>(7100) 기타법인 &middot; <code>Retail</code>(8000) 개인 &middot; <code>Foreigner</code>(9000) 외국인 &middot; <code>Institution</code>(9999) 기관계</td></tr>
-            <tr id="enum-KiwoomStockInfoBeforeMarketType" class="enum-anchor"><td><code>KiwoomStockInfoBeforeMarketType</code></td><td>장전구분</td><td><code>All</code>(0) 전체 &middot; <code>Regular</code>(1) 정규시장 &middot; <code>AfterMarketSinglePrice</code>(2) 시간외단일가</td></tr>
+            <tr id="enum-KiwoomStockInfoInvestorType" class="enum-anchor"><td><code>KiwoomStockInfoInvestorType</code></td><td>투자자구분</td><td><code>FinancialInvestment</code>(1000) 금융투자 &middot; <code>Insurance</code>(2000) 보험 &middot; <code>InvestmentTrust</code>(3000) 투신 &middot; <code>PrivateEquityFund</code>(3100) 사모펀드 &middot; <code>Bank</code>(4000) 은행 &middot; <code>OtherFinancials</code>(5000) 기타금융 &middot; <code>PensionFund</code>(6000) 연기금 &middot; <code>Nation</code>(7000) 국가 &middot; <code>OtherCorporations</code>(7100) 기타법인 &middot; <code>Retail</code>(8000) 개인 &middot; <code>Foreigner</code>(9000) 외국인 &middot; <code>Institution</code>(9999) 기관계</td></tr>
+            <tr id="enum-KiwoomStockInfoBeforeMarketType" class="enum-anchor"><td><code>KiwoomStockInfoBeforeMarketType</code></td><td>장전구분</td><td><code>All</code>(0) 전체 &middot; <code>Regular</code>(1) 정규시장 <em>(Obsolete)</em> &middot; <code>AfterMarketSinglePrice</code>(2) 시간외단일가 <em>(Obsolete)</em></td></tr>
             <tr id="enum-KiwoomStockInfoChangeSortType" class="enum-anchor"><td><code>KiwoomStockInfoChangeSortType</code></td><td>정렬구분</td><td><code>Open</code>(1) 시가 &middot; <code>High</code>(2) 고가 &middot; <code>Low</code>(3) 저가 &middot; <code>Base</code>(4) 기준가</td></tr>
             <tr id="enum-KiwoomStockInfoChangeType" class="enum-anchor"><td><code>KiwoomStockInfoChangeType</code></td><td>등락구분</td><td><code>Surge</code>(1) 급등 &middot; <code>Plunge</code>(2) 급락</td></tr>
             <tr id="enum-KiwoomStockInfoMarketDealType" class="enum-anchor"><td><code>KiwoomStockInfoMarketDealType</code></td><td>시장거래구분</td><td><code>All</code>("%") 전체 &middot; <code>Kospi</code>("1") 코스피 &middot; <code>Kosdaq</code>("0") 코스닥</td></tr>
             <tr id="enum-KiwoomStockInfoMarketType" class="enum-anchor"><td><code>KiwoomStockInfoMarketType</code></td><td>시장구분</td><td><code>All</code>(0) 전체 &middot; <code>Kospi</code>(1) 코스피 &middot; <code>Kosdaq</code>(101) 코스닥 &middot; <code>Kospi200</code>(201) 코스피200</td></tr>
             <tr id="enum-KiwoomStockInfoMarketType2" class="enum-anchor"><td><code>KiwoomStockInfoMarketType2</code></td><td>시장구분</td><td><code>All</code>(0) 전체 &middot; <code>Kospi</code>(1) 코스피 &middot; <code>Kosdaq</code>(2) 코스닥 &middot; <code>Stock</code>(3) 종목</td></tr>
-            <tr id="enum-KiwoomStockInfoMarketType3" class="enum-anchor"><td><code>KiwoomStockInfoMarketType3</code></td><td>시장구분 (리스트)</td><td><code>Kospi</code>(0) 코스피 &middot; <code>Elw</code>(3) ELW &middot; <code>MutualFund</code>(4) 뮤추얼펀드 &middot; <code>Warrants</code>(5) 신주인수권 &middot; <code>Reit</code>(6) 리츠 &middot; <code>Etf</code>(8) ETF &middot; <code>HighYield</code>(9) 하이일드 &middot; <code>Kosdaq</code>(10) 코스닥 &middot; <code>Kotc</code>(30) K-OTC &middot; <code>Konex</code>(50) 코넥스</td></tr>
+            <tr id="enum-KiwoomStockInfoMarketType3" class="enum-anchor"><td><code>KiwoomStockInfoMarketType3</code></td><td>시장구분 (리스트)</td><td><code>Kospi</code>(0) 코스피 &middot; <code>Infrastructure</code>(2) 인프라투융자 &middot; <code>Elw</code>(3) ELW &middot; <code>MutualFund</code>(4) 뮤추얼펀드 &middot; <code>Warrants</code>(5) 신주인수권 &middot; <code>Reit</code>(6) 리츠 &middot; <code>WarrantCertificates</code>(7) 신주인수권증서 &middot; <code>Etf</code>(8) ETF &middot; <code>HighYield</code>(9) 하이일드 &middot; <code>Kosdaq</code>(10) 코스닥 &middot; <code>Kotc</code>(30) K-OTC &middot; <code>Konex</code>(50) 코넥스 &middot; <code>Etn</code>(60) ETN &middot; <code>LossLimitedEtn</code>(70) 손실제한 ETN &middot; <code>GoldSpot</code>(80) 금현물 &middot; <code>VolatilityEtn</code>(90) 변동성 ETN</td></tr>
             <tr id="enum-KiwoomStockInfoMarketType4" class="enum-anchor"><td><code>KiwoomStockInfoMarketType4</code></td><td>시장구분 (업종코드)</td><td><code>Kospi</code>(0) 코스피(거래소) &middot; <code>Kosdaq</code>(1) 코스닥 &middot; <code>Kospi200</code>(2) KOSPI200 &middot; <code>Kospi100</code>(4) KOSPI100 &middot; <code>Krx100</code>(7) KRX100(통합지수)</td></tr>
             <tr id="enum-KiwoomStockInfoMarketType5" class="enum-anchor"><td><code>KiwoomStockInfoMarketType5</code></td><td>시장구분 (프로그램)</td><td><code>Kospi</code>("P00101") 코스피 &middot; <code>Kosdaq</code>("P10102") 코스닥</td></tr>
             <tr id="enum-KiwoomStockInfoNetTransactionType" class="enum-anchor"><td><code>KiwoomStockInfoNetTransactionType</code></td><td>매매구분</td><td><code>NetSell</code>(1) 순매도 &middot; <code>NetBuy</code>(2) 순매수</td></tr>
@@ -3167,6 +3342,7 @@
             <tr id="enum-KiwoomStockInfoUpDownPriceSortType" class="enum-anchor"><td><code>KiwoomStockInfoUpDownPriceSortType</code></td><td>정렬구분</td><td><code>StockCode</code>(1) 종목코드순 &middot; <code>ConsecutiveCount</code>(2) 연속횟수순(상위100개) &middot; <code>ChangeRate</code>(3) 등락률순</td></tr>
             <tr id="enum-KiwoomStockInfoTransactionType" class="enum-anchor"><td><code>KiwoomStockInfoTransactionType</code></td><td>매매구분</td><td><code>NetBuy</code>(0) 순매수 &middot; <code>Buy</code>(1) 매수 &middot; <code>Sell</code>(2) 매도</td></tr>
             <tr id="enum-KiwoomStockInfoChangeCondition" class="enum-anchor"><td><code>KiwoomStockInfoChangeCondition</code></td><td>등락조건</td><td><code>Top</code>(1) 상위 &middot; <code>Bottom</code>(2) 하위</td></tr>
+            <tr id="enum-KiwoomStockInfoTransactionAmountCondition" class="enum-anchor"><td><code>KiwoomStockInfoTransactionAmountCondition</code></td><td>거래대금조건</td><td><code>All</code>(0) 전체조회 &middot; <code>Over30M</code>(3) 3천만원이상 &middot; <code>Over50M</code>(5) 5천만원이상 &middot; <code>Over100M</code>(10) 1억원이상 &middot; <code>Over300M</code>(30) 3억원이상 &middot; <code>Over500M</code>(50) 5억원이상 &middot; <code>Over1B</code>(100) 10억원이상 &middot; <code>Over3B</code>(300) 30억원이상 &middot; <code>Over5B</code>(500) 50억원이상 &middot; <code>Over10B</code>(1000) 100억원이상 &middot; <code>Over30B</code>(3000) 300억원이상 &middot; <code>Over50B</code>(5000) 500억원이상</td></tr>
         </tbody></table></div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -3180,7 +3356,7 @@
         <p class="desc">
             주식 시세 조회, 호가, 체결강도, 기관/외인 매매 동향, 금현물 시세, 프로그램 매매 추이 등 시세 관련 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockMarketCondition</code><br>
-            접근: <code>client.MarketCondition</code>
+            접근: <code>client.DomesticStock.MarketCondition</code>
         </p>
 
         <!-- ka10004 GetOrderBookAsync -->
@@ -3422,8 +3598,9 @@
         </div>
         <!-- ka10087 GetAfterMarketSinglePriceOrderBookAsync -->
         <div class="api-card">
-            <div class="api-card-header"><span class="api-id">ka10087</span><h3>GetAfterMarketSinglePriceOrderBookAsync</h3></div>
+            <div class="api-card-header"><span class="api-id">ka10087</span><h3>GetAfterMarketSinglePriceOrderBookAsync</h3><span class="obsolete-badge">Obsolete</span></div>
             <p class="api-desc">시간외단일가요청</p>
+            <div class="info-box obsolete-box">KRX 시간외단일가 시장 폐지로 ka10087 TR이 2026-09-12에 삭제되었습니다.</div>
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomMarketConditionGetAfterMarketSinglePriceOrderBook</span>&gt;&gt;
     <span class="mname">GetAfterMarketSinglePriceOrderBookAsync</span>(
@@ -3435,8 +3612,9 @@
         </div>
         <!-- ka10087 GetAfterMarketSinglePriceOrderBookListAsync -->
         <div class="api-card">
-            <div class="api-card-header"><span class="api-id">ka10087</span><h3>GetAfterMarketSinglePriceOrderBookListAsync</h3></div>
+            <div class="api-card-header"><span class="api-id">ka10087</span><h3>GetAfterMarketSinglePriceOrderBookListAsync</h3><span class="obsolete-badge">Obsolete</span></div>
             <p class="api-desc">시간외단일가요청 (Array)</p>
+            <div class="info-box obsolete-box">KRX 시간외단일가 시장 폐지로 ka10087 TR이 2026-09-12에 삭제되었습니다.</div>
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomMarketConditionGetAfterMarketSinglePriceOrderBookList</span>&gt;&gt;
     <span class="mname">GetAfterMarketSinglePriceOrderBookListAsync</span>(
@@ -3635,7 +3813,7 @@
             <h2>MarketCondition Enums</h2>
             <span class="tag tag-marketcondition">13 enums</span>
         </div>
-        <p class="desc">MarketCondition API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.MarketCondition</code></p>
+        <p class="desc">MarketCondition API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.MarketCondition</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomMarketConditionRightsType" class="enum-anchor"><td><code>KiwoomMarketConditionRightsType</code></td><td>신주인수권구분</td><td><code>All</code>(0) 전체 &middot; <code>WarrantSecurity</code>(5) 신주인수권증권 &middot; <code>WarrantCertificate</code>(7) 신주인수권증서</td></tr>
@@ -3664,7 +3842,7 @@
         <p class="desc">
             주식 및 금현물 주문(매수/매도), 정정, 취소 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockOrder</code><br>
-            접근: <code>client.Order</code>
+            접근: <code>client.DomesticStock.Order</code>
         </p>
 
         <!-- kt10000/kt10001 PlaceOrderAsync -->
@@ -3725,13 +3903,14 @@
         <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
         <span class="ptype">string</span> <span class="pname">originalOrderId</span>,
         <span class="ptype">string</span> <span class="pname">stockCode</span>,
-        <span class="ptype">decimal</span> <span class="pname">cancelQuantity</span> = null)
+        <span class="ptype">decimal</span>? <span class="pname">cancelQuantity</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>국내거래소구분</td></tr>
                     <tr><td><code>originalOrderId</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원주문번호</td></tr>
                     <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
-                    <tr><td><code>cancelQuantity</code></td><td><code>decimal</code></td><td><span class="optional">Optional</span></td><td>취소수량</td></tr>
+                    <tr><td><code>cancelQuantity</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>취소수량</td></tr>
                 </tbody></table></div></div>
         </div>
         <!-- kt50000/kt50001 GoldSpotPlaceOrderAsync -->
@@ -3783,12 +3962,212 @@
     <span class="mname">GoldSpotCancelOrderAsync</span>(
         <span class="ptype">string</span> <span class="pname">originalOrderId</span>,
         <a href="#enum-KiwoomGoldSpotStockCode" class="enum-link">KiwoomGoldSpotStockCode</a> <span class="pname">stockCode</span>,
-        <span class="ptype">decimal</span> <span class="pname">cancelQuantity</span> = null)
+        <span class="ptype">decimal</span>? <span class="pname">cancelQuantity</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>originalOrderId</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원주문번호</td></tr>
                     <tr><td><code>stockCode</code></td><td><a href="#enum-KiwoomGoldSpotStockCode" class="enum-link">KiwoomGoldSpotStockCode</a></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
-                    <tr><td><code>cancelQuantity</code></td><td><code>decimal</code></td><td><span class="optional">Optional</span></td><td>취소수량</td></tr>
+                    <tr><td><code>cancelQuantity</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>취소수량</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03311/kt03312 ReserveOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03311/kt03312</span><h3>ReserveOrderAsync</h3></div>
+            <p class="api-desc">예약 매수/매도주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderReservationOrder</span>&gt;&gt;
+    <span class="mname">ReserveOrderAsync</span>(
+        <a href="#enum-KiwoomOrderType" class="enum-link">KiwoomOrderType</a> <span class="pname">orderType</span>,
+        <a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderQuantity</span>,
+        <a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a> <span class="pname">transactionType</span>,
+        <span class="ptype">decimal</span>? <span class="pname">orderPrice</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                응답의 예약일자(RegisterDate)와 예약번호(RegisterSequence)로 예약주문을 취소·정정합니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>orderType</code></td><td><a href="#enum-KiwoomOrderType" class="enum-link">KiwoomOrderType</a></td><td><span class="required">Required</span></td><td>주문구분</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>국내거래소구분 (KRX, NXT)</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderQuantity</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문수량</td></tr>
+                    <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a></td><td><span class="required">Required</span></td><td>매매구분</td></tr>
+                    <tr><td><code>orderPrice</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>주문단가 (시장가는 미입력)</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>주문시작일 (일반 예약주문은 미입력)</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>주문종료일 (일반 예약주문은 미입력)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03315/kt03316 ReserveCreditOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03315/kt03316</span><h3>ReserveCreditOrderAsync</h3></div>
+            <p class="api-desc">신용/대출예약 매수/매도주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderReservationOrder</span>&gt;&gt;
+    <span class="mname">ReserveCreditOrderAsync</span>(
+        <a href="#enum-KiwoomOrderReservationCreditDealType" class="enum-link">KiwoomOrderReservationCreditDealType</a> <span class="pname">creditDealType</span>,
+        <a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderQuantity</span>,
+        <a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a> <span class="pname">transactionType</span>,
+        <span class="ptype">DateTime</span>? <span class="pname">loanDate</span> = null,
+        <span class="ptype">decimal</span>? <span class="pname">orderPrice</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                신용구분( creditDealType )에 따라 매수(kt03315)/매도(kt03316) TR이 결정됩니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>creditDealType</code></td><td><a href="#enum-KiwoomOrderReservationCreditDealType" class="enum-link">KiwoomOrderReservationCreditDealType</a></td><td><span class="required">Required</span></td><td>신용구분</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>국내거래소구분 (KRX, NXT)</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderQuantity</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문수량</td></tr>
+                    <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a></td><td><span class="required">Required</span></td><td>매매구분</td></tr>
+                    <tr><td><code>loanDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>대출일자 (자기융자매수는 미입력, 그 외에는 잔고조회로 확인한 대출일 필수)</td></tr>
+                    <tr><td><code>orderPrice</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>주문단가 (시장가는 미입력)</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>주문시작일 (일반 예약주문은 미입력)</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>주문종료일 (일반 예약주문은 미입력)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03313 CancelReservedOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03313</span><h3>CancelReservedOrderAsync</h3></div>
+            <p class="api-desc">예약주문 취소</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderCancelReservationOrder</span>&gt;&gt;
+    <span class="mname">CancelReservedOrderAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">orderDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">registerDate</span>,
+        <span class="ptype">string</span> <span class="pname">registerSequence</span>,
+        <a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a> <span class="pname">reservationType</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>orderDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>주문일자 - 예약주문을 거래소로 전송할 날짜(주문 집행일)</td></tr>
+                    <tr><td><code>registerDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>등록일자 - 예약주문이 시스템에 등록되는 날짜(신청일의 익영업일, 예약주문 응답의 예약일자)</td></tr>
+                    <tr><td><code>registerSequence</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>등록일련번호 (예약주문 응답의 예약번호)</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03317 GetDailyReservedOrdersAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03317</span><h3>GetDailyReservedOrdersAsync</h3></div>
+            <p class="api-desc">일자별 예약 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderGetDailyReservedOrders</span>&gt;&gt;
+    <span class="mname">GetDailyReservedOrdersAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">orderDate</span>,
+        <a href="#enum-KiwoomOrderReservationQueryType" class="enum-link">KiwoomOrderReservationQueryType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                초당 1회로 호출이 제한됩니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>orderDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>주문일자</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomOrderReservationQueryType" class="enum-link">KiwoomOrderReservationQueryType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>국내거래소구분 (KRX, NXT)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03318 GetReservedOrdersAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03318</span><h3>GetReservedOrdersAsync</h3></div>
+            <p class="api-desc">예약내역 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderGetReservedOrders</span>&gt;&gt;
+    <span class="mname">GetReservedOrdersAsync</span>(
+        <a href="#enum-KiwoomOrderReservationDateType" class="enum-link">KiwoomOrderReservationDateType</a> <span class="pname">dateType</span>,
+        <a href="#enum-KiwoomOrderReservationQueryType" class="enum-link">KiwoomOrderReservationQueryType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">DateTime</span>? <span class="pname">baseDate</span> = null,
+        <span class="ptype">bool</span> <span class="pname">isUnprocessedOnly</span> = false,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                초당 1회로 호출이 제한됩니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>dateType</code></td><td><a href="#enum-KiwoomOrderReservationDateType" class="enum-link">KiwoomOrderReservationDateType</a></td><td><span class="required">Required</span></td><td>기준일구분</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomOrderReservationQueryType" class="enum-link">KiwoomOrderReservationQueryType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>국내거래소구분 (KRX, NXT)</td></tr>
+                    <tr><td><code>baseDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기준일자</td></tr>
+                    <tr><td><code>isUnprocessedOnly</code></td><td><code>bool</code></td><td><span class="optional">Optional</span></td><td>미처리 내역만 조회할지 여부</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03320 ModifyReservedOrderPriceAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03320</span><h3>ModifyReservedOrderPriceAsync</h3></div>
+            <p class="api-desc">예약주문 단가 정정</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderReservationOrder</span>&gt;&gt;
+    <span class="mname">ModifyReservedOrderPriceAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">registerDate</span>,
+        <span class="ptype">string</span> <span class="pname">registerSequence</span>,
+        <a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a> <span class="pname">transactionType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderPrice</span>,
+        <a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a> <span class="pname">originalReservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                시장가 예약주문은 단가를 정정할 수 없습니다. 나머지 항목은 원예약주문의 값을 그대로 입력합니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>registerDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>원예약주문의 등록일자</td></tr>
+                    <tr><td><code>registerSequence</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원예약주문의 등록일련번호</td></tr>
+                    <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomOrderReservationTransactionType" class="enum-link">KiwoomOrderReservationTransactionType</a></td><td><span class="required">Required</span></td><td>원예약주문의 매매구분 (지정가, 조건부지정가)</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원예약주문의 종목코드</td></tr>
+                    <tr><td><code>orderPrice</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>정정할 주문단가</td></tr>
+                    <tr><td><code>originalReservationType</code></td><td><a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a></td><td><span class="required">Required</span></td><td>원예약주문구분</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>원예약주문의 국내거래소구분 (KRX, NXT)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt03321 ModifyReservedOrderEndDateAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt03321</span><h3>ModifyReservedOrderEndDateAsync</h3></div>
+            <p class="api-desc">기간예약주문 종료일자 정정</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomOrderReservationOrder</span>&gt;&gt;
+    <span class="mname">ModifyReservedOrderEndDateAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">registerDate</span>,
+        <span class="ptype">string</span> <span class="pname">registerSequence</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">DateTime</span> <span class="pname">startDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">endDate</span>,
+        <a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a> <span class="pname">originalReservationType</span>,
+        <a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a> <span class="pname">domesticStockExchangeType</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                기간예약주문(지정가)만 정정할 수 있으며, 시작일자는 바꿀 수 없고 종료일자는 시작일 기준 최대 30일 내에서 변경할 수 있습니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>registerDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>원예약주문의 등록일자</td></tr>
+                    <tr><td><code>registerSequence</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원예약주문의 등록일련번호</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>원예약주문의 종목코드</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>원예약주문의 시작일자</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>정정할 종료일자</td></tr>
+                    <tr><td><code>originalReservationType</code></td><td><a href="#enum-KiwoomOrderReservationType" class="enum-link">KiwoomOrderReservationType</a></td><td><span class="required">Required</span></td><td>원예약주문구분 (기간예약(잔량), 기간예약(지정수량))</td></tr>
+                    <tr><td><code>domesticStockExchangeType</code></td><td><a href="#enum-KiwoomOrderDomesticStockExchangeType" class="enum-link">KiwoomOrderDomesticStockExchangeType</a></td><td><span class="required">Required</span></td><td>원예약주문의 국내거래소구분 (KRX, NXT)</td></tr>
                 </tbody></table></div></div>
         </div>
     </div>
@@ -3799,16 +4178,234 @@
     <div class="section" id="order-enums">
         <div class="section-header">
             <h2>Order Enums</h2>
-            <span class="tag tag-order">5 enums</span>
+            <span class="tag tag-order">10 enums</span>
         </div>
-        <p class="desc">Order API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Order</code></p>
+        <p class="desc">Order API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Order</code> (<code>KiwoomGoldSpotStockCode</code>는 <code>KiwoomRestApi.Net.Enums</code>)</p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomOrderType" class="enum-anchor"><td><code>KiwoomOrderType</code></td><td>주문구분</td><td><code>Buy</code>(0) 매수 &middot; <code>Sell</code>(1) 매도</td></tr>
             <tr id="enum-KiwoomOrderDomesticStockExchangeType" class="enum-anchor"><td><code>KiwoomOrderDomesticStockExchangeType</code></td><td>국내거래소구분</td><td><code>Krx</code>("KRX") KRX &middot; <code>Nxt</code>("NXT") NXT &middot; <code>Sor</code>("SOR") SOR</td></tr>
-            <tr id="enum-KiwoomOrderTransactionType" class="enum-anchor"><td><code>KiwoomOrderTransactionType</code></td><td>매매구분</td><td><code>Normal</code>(0) 보통 &middot; <code>Market</code>(3) 시장가 &middot; <code>ConditionalLimit</code>(5) 조건부지정가 &middot; <code>BestLimit</code>(6) 최유리지정가 &middot; <code>HighestPriority</code>(7) 최우선지정가 &middot; <code>NormalIoc</code>(10) 보통(IOC) &middot; <code>MarketIoc</code>(13) 시장가(IOC) &middot; <code>BestIoc</code>(16) 최유리(IOC) &middot; <code>NormalFok</code>(20) 보통(FOK) &middot; <code>MarketFok</code>(23) 시장가(FOK) &middot; <code>BestFok</code>(26) 최유리(FOK) &middot; <code>StopLimit</code>(28) 스톱지정가 &middot; <code>MedianPrice</code>(29) 중간가 &middot; <code>MedianPriceIoc</code>(30) 중간가(IOC) &middot; <code>MedianPriceFok</code>(31) 중간가(FOK) &middot; <code>BeforeMarketOpen</code>(61) 장시작전시간외 &middot; <code>AfterMarketSinglePrice</code>(62) 시간외단일가 &middot; <code>AfterMarketClose</code>(81) 장마감후시간외</td></tr>
+            <tr id="enum-KiwoomOrderTransactionType" class="enum-anchor"><td><code>KiwoomOrderTransactionType</code></td><td>매매구분</td><td><code>Normal</code>(0) 보통 &middot; <code>Market</code>(3) 시장가 &middot; <code>ConditionalLimit</code>(5) 조건부지정가 &middot; <code>BestLimit</code>(6) 최유리지정가 &middot; <code>HighestPriority</code>(7) 최우선지정가 &middot; <code>NormalIoc</code>(10) 보통(IOC) &middot; <code>MarketIoc</code>(13) 시장가(IOC) &middot; <code>BestIoc</code>(16) 최유리(IOC) &middot; <code>NormalFok</code>(20) 보통(FOK) &middot; <code>MarketFok</code>(23) 시장가(FOK) &middot; <code>BestFok</code>(26) 최유리(FOK) &middot; <code>StopLimit</code>(28) 스톱지정가 &middot; <code>MedianPrice</code>(29) 중간가 &middot; <code>MedianPriceIoc</code>(30) 중간가(IOC) &middot; <code>MedianPriceFok</code>(31) 중간가(FOK) &middot; <code>NormalGtp</code>(40) 보통(GTP) - NXT 프리마켓 한정 &middot; <code>BestGtp</code>(46) 최유리(GTP) - NXT 프리마켓 한정 &middot; <code>HighestPriorityGtp</code>(47) 최우선(GTP) - NXT 프리마켓 한정 &middot; <code>BeforeMarketOpen</code>(61) 장시작전시간외 &middot; <code>AfterMarketSinglePrice</code>(62) 시간외단일가 <em>(Obsolete)</em> &middot; <code>AfterMarketClose</code>(81) 장마감후시간외</td></tr>
             <tr id="enum-KiwoomOrderGoldSpotTransactionType" class="enum-anchor"><td><code>KiwoomOrderGoldSpotTransactionType</code></td><td>금현물 매매구분</td><td><code>Normal</code>(0) 보통 &middot; <code>NormalIoc</code>(10) 보통(IOC) &middot; <code>NormalFok</code>(20) 보통(FOK)</td></tr>
             <tr id="enum-KiwoomGoldSpotStockCode" class="enum-anchor"><td><code>KiwoomGoldSpotStockCode</code></td><td>금현물 종목코드</td><td><code>Gold_1kg</code>("M04020000") 금 99.99% 순도 1kg &middot; <code>MiniGold_100g</code>("M04020100") 미니금 99.99% 순도 100g</td></tr>
+            <tr id="enum-KiwoomOrderReservationType" class="enum-anchor"><td><code>KiwoomOrderReservationType</code></td><td>예약주문구분</td><td><code>Normal</code>(1) 일반 &middot; <code>PeriodRemaining</code>(2) 기간예약(잔량) &middot; <code>PeriodFixedQuantity</code>(3) 기간예약(지정수량)</td></tr>
+            <tr id="enum-KiwoomOrderReservationQueryType" class="enum-anchor"><td><code>KiwoomOrderReservationQueryType</code></td><td>예약주문구분 (조회용)</td><td><code>All</code>(0) 전체 &middot; <code>Normal</code>(1) 일반 &middot; <code>PeriodRemaining</code>(2) 기간예약(잔량) &middot; <code>PeriodFixedQuantity</code>(3) 기간예약(지정수량)</td></tr>
+            <tr id="enum-KiwoomOrderReservationDateType" class="enum-anchor"><td><code>KiwoomOrderReservationDateType</code></td><td>예약주문 조회 기준일구분</td><td><code>OrderSendDate</code>(0) 주문전송일 &middot; <code>RegisterDate</code>(1) 예약등록일</td></tr>
+            <tr id="enum-KiwoomOrderReservationTransactionType" class="enum-anchor"><td><code>KiwoomOrderReservationTransactionType</code></td><td>예약주문 매매구분</td><td><code>Limit</code>("00") 지정가 (기간예약주문은 지정가만 가능) &middot; <code>Market</code>("03") 시장가 (단가정정 불가) &middot; <code>ConditionalLimit</code>("05") 조건부지정가</td></tr>
+            <tr id="enum-KiwoomOrderReservationCreditDealType" class="enum-anchor"><td><code>KiwoomOrderReservationCreditDealType</code></td><td>신용/대출 예약주문 신용구분</td><td><code>SelfLoanBuy</code>("03") 자기융자매수 (매수) &middot; <code>StockLoanRepay</code>("77") 대주상환 (매수) &middot; <code>SelfLoanRepay</code>("33") 자기융자상환 (매도) &middot; <code>LoanSellRepay</code>("88") 대출매도상환 (매도)</td></tr>
+        </tbody></table></div>
+    </div>
+    <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
+
+    <!-- ============ Fractional Section ============ -->
+    <div class="section" id="fractional">
+        <div class="section-header">
+            <h2>Fractional</h2>
+            <span class="tag tag-fractional">소수점</span>
+        </div>
+        <p class="desc">
+            국내주식 소수점 매매 API입니다. 소수점 가능종목·가능여부 조회, 금액 매수·소수점 수량 매도·취소, 체결배분·미체결·잔고·주문가능금액·온주전환 내역 조회 등 10개 메서드를 지원합니다.<br>
+            네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockFractional</code><br>
+            접근: <code>client.DomesticStock.Fractional</code>
+        </p>
+
+        <!-- ka14640 GetAvailableStocksAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka14640</span><h3>GetAvailableStocksAsync</h3></div>
+            <p class="api-desc">소수점 가능종목 전체조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetAvailableStocks</span>&gt;&gt;
+    <span class="mname">GetAvailableStocksAsync</span>(
+        <a href="#enum-KiwoomFractionalMarketType" class="enum-link">KiwoomFractionalMarketType</a> <span class="pname">marketType</span> = KiwoomFractionalMarketType.All,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomFractionalMarketType" class="enum-link">KiwoomFractionalMarketType</a></td><td><span class="optional">Optional</span></td><td>시장구분</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14401 PlaceBuyOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14401</span><h3>PlaceBuyOrderAsync</h3></div>
+            <p class="api-desc">소수점 매수주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalPlaceOrder</span>&gt;&gt;
+    <span class="mname">PlaceBuyOrderAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderAmount</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                소수점 매수는 수량이 아닌 금액으로 주문합니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderAmount</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문금액 (원)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14402 PlaceSellOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14402</span><h3>PlaceSellOrderAsync</h3></div>
+            <p class="api-desc">소수점 매도주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalPlaceOrder</span>&gt;&gt;
+    <span class="mname">PlaceSellOrderAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderQuantity</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderQuantity</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문수량 (소수점 수량 가능, 예: 0.1)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14403 CancelOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14403</span><h3>CancelOrderAsync</h3></div>
+            <p class="api-desc">소수점 취소주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalCancelOrder</span>&gt;&gt;
+    <span class="mname">CancelOrderAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">orderExecutionDate</span>,
+        <span class="ptype">string</span> <span class="pname">orderRequestId</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>orderExecutionDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>주문집행일자 (주문 응답 또는 미체결내역의 주문집행일)</td></tr>
+                    <tr><td><code>orderRequestId</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>주문신청번호 (주문 응답 또는 미체결내역의 주문신청번호)</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14404 GetFilledDistributionsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14404</span><h3>GetFilledDistributionsAsync</h3></div>
+            <p class="api-desc">소수점 체결배분내역 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetFilledDistributions</span>&gt;&gt;
+    <span class="mname">GetFilledDistributionsAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">fromDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">toDate</span>,
+        <a href="#enum-KiwoomFractionalSellBuyType" class="enum-link">KiwoomFractionalSellBuyType</a> <span class="pname">sellBuyType</span> = KiwoomFractionalSellBuyType.All,
+        <a href="#enum-KiwoomFractionalCancelType" class="enum-link">KiwoomFractionalCancelType</a> <span class="pname">cancelType</span> = KiwoomFractionalCancelType.All,
+        <a href="#enum-KiwoomFractionalMarketType" class="enum-link">KiwoomFractionalMarketType</a> <span class="pname">marketType</span> = KiwoomFractionalMarketType.All,
+        <a href="#enum-KiwoomFractionalFilledType" class="enum-link">KiwoomFractionalFilledType</a> <span class="pname">filledType</span> = KiwoomFractionalFilledType.All,
+        <span class="ptype">string</span> <span class="pname">stockCode</span> = "",
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>fromDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회시작체결일자</td></tr>
+                    <tr><td><code>toDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회종료체결일자</td></tr>
+                    <tr><td><code>sellBuyType</code></td><td><a href="#enum-KiwoomFractionalSellBuyType" class="enum-link">KiwoomFractionalSellBuyType</a></td><td><span class="optional">Optional</span></td><td>매도수구분</td></tr>
+                    <tr><td><code>cancelType</code></td><td><a href="#enum-KiwoomFractionalCancelType" class="enum-link">KiwoomFractionalCancelType</a></td><td><span class="optional">Optional</span></td><td>주문취소여부</td></tr>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomFractionalMarketType" class="enum-link">KiwoomFractionalMarketType</a></td><td><span class="optional">Optional</span></td><td>시장구분</td></tr>
+                    <tr><td><code>filledType</code></td><td><a href="#enum-KiwoomFractionalFilledType" class="enum-link">KiwoomFractionalFilledType</a></td><td><span class="optional">Optional</span></td><td>체결여부</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>종목코드 (미입력시 전체)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14405 GetUnfilledOrdersAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14405</span><h3>GetUnfilledOrdersAsync</h3></div>
+            <p class="api-desc">소수점 미체결내역 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetUnfilledOrders</span>&gt;&gt;
+    <span class="mname">GetUnfilledOrdersAsync</span>(
+        <a href="#enum-KiwoomFractionalSellBuyType" class="enum-link">KiwoomFractionalSellBuyType</a> <span class="pname">sellBuyType</span> = KiwoomFractionalSellBuyType.All,
+        <span class="ptype">string</span> <span class="pname">stockCode</span> = "",
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>sellBuyType</code></td><td><a href="#enum-KiwoomFractionalSellBuyType" class="enum-link">KiwoomFractionalSellBuyType</a></td><td><span class="optional">Optional</span></td><td>매도수구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>종목코드 (미입력시 전체)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14406 GetAvailableOrderAmountAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14406</span><h3>GetAvailableOrderAmountAsync</h3></div>
+            <p class="api-desc">소수점 주문가능금액 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetAvailableOrderAmount</span>&gt;&gt;
+    <span class="mname">GetAvailableOrderAmountAsync</span>(
+        <a href="#enum-KiwoomOrderType" class="enum-link">KiwoomOrderType</a> <span class="pname">orderType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>orderType</code></td><td><a href="#enum-KiwoomOrderType" class="enum-link">KiwoomOrderType</a></td><td><span class="required">Required</span></td><td>조회구분 (매수: 매수가능금액, 매도: 매도가능수량)</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14407 GetBalancesAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14407</span><h3>GetBalancesAsync</h3></div>
+            <p class="api-desc">소수점 잔고조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetBalances</span>&gt;&gt;
+    <span class="mname">GetBalancesAsync</span>(
+        <span class="ptype">bool</span> <span class="pname">isExcludeDelisted</span> = false,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>isExcludeDelisted</code></td><td><code>bool</code></td><td><span class="optional">Optional</span></td><td>상장폐지종목 제외 여부</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14430 GetConversionsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14430</span><h3>GetConversionsAsync</h3></div>
+            <p class="api-desc">소수점 온주전환 내역 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetConversions</span>&gt;&gt;
+    <span class="mname">GetConversionsAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">fromDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">toDate</span>,
+        <a href="#enum-KiwoomFractionalConversionStatus" class="enum-link">KiwoomFractionalConversionStatus</a> <span class="pname">status</span> = KiwoomFractionalConversionStatus.All,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>fromDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회시작일자</td></tr>
+                    <tr><td><code>toDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회종료일자</td></tr>
+                    <tr><td><code>status</code></td><td><a href="#enum-KiwoomFractionalConversionStatus" class="enum-link">KiwoomFractionalConversionStatus</a></td><td><span class="optional">Optional</span></td><td>상태구분</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- kt14641 GetOrderAvailabilityAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">kt14641</span><h3>GetOrderAvailabilityAsync</h3></div>
+            <p class="api-desc">소수점 가능여부 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomFractionalGetOrderAvailability</span>&gt;&gt;
+    <span class="mname">GetOrderAvailabilityAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                </tbody></table></div></div>
+        </div>
+    </div>
+    <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
+
+    <!-- ============ Fractional Enums ============ -->
+    <div class="section" id="fractional-enums">
+        <div class="section-header">
+            <h2>Fractional Enums</h2>
+            <span class="tag tag-fractional">5 enums</span>
+        </div>
+        <p class="desc">Fractional API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Fractional</code></p>
+
+        <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
+            <tr id="enum-KiwoomFractionalMarketType" class="enum-anchor"><td><code>KiwoomFractionalMarketType</code></td><td>시장구분 (소수점)</td><td><code>All</code>("%") 전체 &middot; <code>Kospi</code>("1") 코스피(장내) &middot; <code>Kosdaq</code>("0") 코스닥</td></tr>
+            <tr id="enum-KiwoomFractionalSellBuyType" class="enum-anchor"><td><code>KiwoomFractionalSellBuyType</code></td><td>매도수구분 (소수점)</td><td><code>All</code>("%") 전체 &middot; <code>Sell</code>("1") 매도 &middot; <code>Buy</code>("2") 매수</td></tr>
+            <tr id="enum-KiwoomFractionalCancelType" class="enum-anchor"><td><code>KiwoomFractionalCancelType</code></td><td>주문취소여부 (소수점)</td><td><code>All</code>("%") 전체 &middot; <code>Canceled</code>("Y") 취소 &middot; <code>NotCanceled</code>("N") 미취소</td></tr>
+            <tr id="enum-KiwoomFractionalFilledType" class="enum-anchor"><td><code>KiwoomFractionalFilledType</code></td><td>체결여부 (소수점)</td><td><code>All</code>("%") 전체 &middot; <code>Filled</code>("Y") 체결</td></tr>
+            <tr id="enum-KiwoomFractionalConversionStatus" class="enum-anchor"><td><code>KiwoomFractionalConversionStatus</code></td><td>온주전환 상태구분 (소수점)</td><td><code>All</code>("%") 전체 &middot; <code>Waiting</code>("0") 전환대기 &middot; <code>Completed</code>("1") 전환완료 &middot; <code>Canceled</code>("2") 취소</td></tr>
         </tbody></table></div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -3822,7 +4419,7 @@
         <p class="desc">
             호가잔량, 거래량, 등락률, 외인/기관 매매, 신용비율, 증권사별 순위 등 순위정보 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockRankingInfo</code><br>
-            접근: <code>client.RankingInfo</code>
+            접근: <code>client.DomesticStock.RankingInfo</code>
         </p>
 
         <!-- ka10020 GetOrderBookTopsAsync -->
@@ -4211,7 +4808,8 @@
         <span class="ptype">string</span> <span class="pname">stockCode</span>,
         <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
         <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
-        <span class="ptype">int</span> <span class="pname">period</span> = null)
+        <span class="ptype">int</span>? <span class="pname">period</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>queryDateType</code></td><td><a href="#enum-KiwoomRankingInfoBrokerRankQueryDateType" class="enum-link">KiwoomRankingInfoBrokerRankQueryDateType</a></td><td><span class="required">Required</span></td><td>조회기간구분</td></tr>
@@ -4220,7 +4818,7 @@
                     <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
                     <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>시작일자</td></tr>
                     <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>종료일자</td></tr>
-                    <tr><td><code>period</code></td><td><code>int</code></td><td><span class="optional">Optional</span></td><td>기간</td></tr>
+                    <tr><td><code>period</code></td><td><code>int?</code></td><td><span class="optional">Optional</span></td><td>기간</td></tr>
                 </tbody></table></div></div>
         </div>
         <!-- ka10053 GetTodayTopExitBrokersAsync -->
@@ -4270,18 +4868,22 @@
     <span class="mname">GetOpenMarketInvestorTransactionTopsAsync</span>(
         <a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a> <span class="pname">marketType</span>,
         <a href="#enum-KiwoomRankingInfoNetTransactionType2" class="enum-link">KiwoomRankingInfoNetTransactionType2</a> <span class="pname">transactionType</span>,
-        <a href="#enum-KiwoomRankingInfoInstitutionType" class="enum-link">KiwoomRankingInfoInstitutionType</a> <span class="pname">institutionType</span>)
+        <a href="#enum-KiwoomRankingInfoInstitutionType" class="enum-link">KiwoomRankingInfoInstitutionType</a> <span class="pname">institutionType</span>,
+        <a href="#enum-KiwoomRankingInfoAmountQuantityType" class="enum-link">KiwoomRankingInfoAmountQuantityType</a>? <span class="pname">amountQuantityType</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
                     <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomRankingInfoNetTransactionType2" class="enum-link">KiwoomRankingInfoNetTransactionType2</a></td><td><span class="required">Required</span></td><td>매매구분</td></tr>
                     <tr><td><code>institutionType</code></td><td><a href="#enum-KiwoomRankingInfoInstitutionType" class="enum-link">KiwoomRankingInfoInstitutionType</a></td><td><span class="required">Required</span></td><td>기관구분</td></tr>
+                    <tr><td><code>amountQuantityType</code></td><td><a href="#enum-KiwoomRankingInfoAmountQuantityType" class="enum-link">KiwoomRankingInfoAmountQuantityType</a>?</td><td><span class="optional">Optional</span></td><td>금액수량구분 (매도/매수 값의 단위)</td></tr>
                 </tbody></table></div></div>
         </div>
         <!-- ka10098 GetAfterMarketSinglePriceChangeRateRanksAsync -->
         <div class="api-card">
-            <div class="api-card-header"><span class="api-id">ka10098</span><h3>GetAfterMarketSinglePriceChangeRateRanksAsync</h3></div>
+            <div class="api-card-header"><span class="api-id">ka10098</span><h3>GetAfterMarketSinglePriceChangeRateRanksAsync</h3><span class="obsolete-badge">Obsolete</span></div>
             <p class="api-desc">시간외단일가등락율순위요청</p>
+            <div class="info-box obsolete-box">KRX 시간외단일가 시장 폐지로 ka10098 TR이 2026-09-12에 삭제되었습니다.</div>
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetAfterMarketSinglePriceChangeRateRanks</span>&gt;&gt;
     <span class="mname">GetAfterMarketSinglePriceChangeRateRanksAsync</span>(
@@ -4322,6 +4924,148 @@
                     <tr><td><code>date</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기준일자</td></tr>
                 </tbody></table></div></div>
         </div>
+
+        <!-- ka00190 GetLargeTradeTopsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka00190</span><h3>GetLargeTradeTopsAsync</h3></div>
+            <p class="api-desc">대량체결상위</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetLargeTradeTops</span>&gt;&gt;
+    <span class="mname">GetLargeTradeTopsAsync</span>(
+        <a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a> <span class="pname">marketType</span>,
+        <a href="#enum-KiwoomRankingInfoLargeTradeSortType" class="enum-link">KiwoomRankingInfoLargeTradeSortType</a> <span class="pname">sortType</span>,
+        <span class="ptype">decimal</span> <span class="pname">minCaseAmount</span>,
+        <span class="ptype">decimal</span> <span class="pname">minTransactionAmount</span>,
+        <a href="#enum-KiwoomRankingInfoStockCondition" class="enum-link">KiwoomRankingInfoStockCondition</a> <span class="pname">stockCondition</span>,
+        <span class="ptype">decimal</span> <span class="pname">minVolume</span>,
+        <a href="#enum-KiwoomRankingInfoCreditCondition2" class="enum-link">KiwoomRankingInfoCreditCondition2</a> <span class="pname">creditCondition</span>,
+        <a href="#enum-KiwoomRankingInfoPriceCondition" class="enum-link">KiwoomRankingInfoPriceCondition</a> <span class="pname">priceCondition</span>,
+        <a href="#enum-KiwoomRankingInfoMarketCapCondition" class="enum-link">KiwoomRankingInfoMarketCapCondition</a> <span class="pname">marketCapCondition</span>,
+        <a href="#enum-KiwoomRankingInfoStockExchangeType" class="enum-link">KiwoomRankingInfoStockExchangeType</a> <span class="pname">stockExchangeType</span>,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">priceRange</span> = null,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">marketCapRange</span> = null,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">transactionAmountRange</span> = null,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">volumeRange</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
+                    <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomRankingInfoLargeTradeSortType" class="enum-link">KiwoomRankingInfoLargeTradeSortType</a></td><td><span class="required">Required</span></td><td>정렬기준</td></tr>
+                    <tr><td><code>minCaseAmount</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>건별금액 (1천만원, 2천만원, 3천만원, 4천만원, 5천만원, 1억원, 3억원, 5억원 이상 중 선택)</td></tr>
+                    <tr><td><code>minTransactionAmount</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>거래대금 (0:전체, 3천만원, 5천만원, 1억원, 3억원, 5억원, 10억원 이상 중 선택)</td></tr>
+                    <tr><td><code>stockCondition</code></td><td><a href="#enum-KiwoomRankingInfoStockCondition" class="enum-link">KiwoomRankingInfoStockCondition</a></td><td><span class="required">Required</span></td><td>종목구분</td></tr>
+                    <tr><td><code>minVolume</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>거래량 (0:전체, 1만주, 5만주, 10만주, 15만주, 20만주, 30만주, 50만주, 100만주 이상 중 선택)</td></tr>
+                    <tr><td><code>creditCondition</code></td><td><a href="#enum-KiwoomRankingInfoCreditCondition2" class="enum-link">KiwoomRankingInfoCreditCondition2</a></td><td><span class="required">Required</span></td><td>신용구분</td></tr>
+                    <tr><td><code>priceCondition</code></td><td><a href="#enum-KiwoomRankingInfoPriceCondition" class="enum-link">KiwoomRankingInfoPriceCondition</a></td><td><span class="required">Required</span></td><td>가격구분</td></tr>
+                    <tr><td><code>marketCapCondition</code></td><td><a href="#enum-KiwoomRankingInfoMarketCapCondition" class="enum-link">KiwoomRankingInfoMarketCapCondition</a></td><td><span class="required">Required</span></td><td>시가총액구분</td></tr>
+                    <tr><td><code>stockExchangeType</code></td><td><a href="#enum-KiwoomRankingInfoStockExchangeType" class="enum-link">KiwoomRankingInfoStockExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>priceRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>가격조건(사용자) - 단위: 원, 지정하면 가격구분 대신 적용</td></tr>
+                    <tr><td><code>marketCapRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>시가총액조건(사용자) - 단위: 원, 지정하면 시가총액구분 대신 적용</td></tr>
+                    <tr><td><code>transactionAmountRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>거래대금조건(사용자) - 단위: 원, 지정하면 거래대금 대신 적용</td></tr>
+                    <tr><td><code>volumeRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>거래량조건(사용자) - 단위: 주, 지정하면 거래량 대신 적용</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka00196 GetTradeAmountRangeTransactionRatiosAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka00196</span><h3>GetTradeAmountRangeTransactionRatiosAsync</h3></div>
+            <p class="api-desc">체결금액대별매매비중</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetTradeAmountRangeTransactionRatios</span>&gt;&gt;
+    <span class="mname">GetTradeAmountRangeTransactionRatiosAsync</span>(
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드 (KRX:039490, NXT:039490_NX, SOR:039490_AL)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka04196 GetTopProfitCustomerTransactionDetailsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka04196</span><h3>GetTopProfitCustomerTransactionDetailsAsync</h3></div>
+            <p class="api-desc">수익률상위고객매매상세</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetTopProfitCustomerTransactionDetails</span>&gt;&gt;
+    <span class="mname">GetTopProfitCustomerTransactionDetailsAsync</span>(
+        <a href="#enum-KiwoomRankingInfoTopProfitCustomerQueryType" class="enum-link">KiwoomRankingInfoTopProfitCustomerQueryType</a> <span class="pname">queryType</span>,
+        <a href="#enum-KiwoomRankingInfoStockExchangeType" class="enum-link">KiwoomRankingInfoStockExchangeType</a> <span class="pname">stockExchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span> = "",
+        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>queryType</code></td><td><a href="#enum-KiwoomRankingInfoTopProfitCustomerQueryType" class="enum-link">KiwoomRankingInfoTopProfitCustomerQueryType</a></td><td><span class="required">Required</span></td><td>조회구분</td></tr>
+                    <tr><td><code>stockExchangeType</code></td><td><a href="#enum-KiwoomRankingInfoStockExchangeType" class="enum-link">KiwoomRankingInfoStockExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>종목코드 (미입력시 전체)</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>시작일자</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>종료일자</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11310 GetAfterMarketChangeRateTopsAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11310</span><h3>GetAfterMarketChangeRateTopsAsync</h3></div>
+            <p class="api-desc">애프터마켓등락률상위</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetAfterMarketChangeRateTops</span>&gt;&gt;
+    <span class="mname">GetAfterMarketChangeRateTopsAsync</span>(
+        <a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a> <span class="pname">marketType</span>,
+        <a href="#enum-KiwoomRankingInfoChangeSortType" class="enum-link">KiwoomRankingInfoChangeSortType</a> <span class="pname">sortType</span>,
+        <span class="ptype">bool</span> <span class="pname">isIncludeUpDown</span>,
+        <a href="#enum-KiwoomRankingInfoStockCondition" class="enum-link">KiwoomRankingInfoStockCondition</a> <span class="pname">stockCondition</span>,
+        <span class="ptype">decimal</span> <span class="pname">minVolume</span>,
+        <a href="#enum-KiwoomRankingInfoCreditCondition" class="enum-link">KiwoomRankingInfoCreditCondition</a> <span class="pname">creditCondition</span>,
+        <a href="#enum-KiwoomRankingInfoPriceCondition" class="enum-link">KiwoomRankingInfoPriceCondition</a> <span class="pname">priceCondition</span> = KiwoomRankingInfoPriceCondition.All,
+        <a href="#enum-KiwoomRankingInfoMarketCapCondition" class="enum-link">KiwoomRankingInfoMarketCapCondition</a> <span class="pname">marketCapCondition</span> = KiwoomRankingInfoMarketCapCondition.All,
+        <span class="ptype">decimal</span> <span class="pname">minTransactionAmount</span> = 0,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">priceRange</span> = null,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">marketCapRange</span> = null,
+        <span class="ptype">KiwoomRankingInfoRangeCondition</span>? <span class="pname">transactionAmountRange</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                통합(KRX+NXT) 기준으로만 제공되므로 거래소구분은 통합(3)으로 고정해 보냅니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
+                    <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomRankingInfoChangeSortType" class="enum-link">KiwoomRankingInfoChangeSortType</a></td><td><span class="required">Required</span></td><td>조회구분</td></tr>
+                    <tr><td><code>isIncludeUpDown</code></td><td><code>bool</code></td><td><span class="required">Required</span></td><td>상하한 적용 여부</td></tr>
+                    <tr><td><code>stockCondition</code></td><td><a href="#enum-KiwoomRankingInfoStockCondition" class="enum-link">KiwoomRankingInfoStockCondition</a></td><td><span class="required">Required</span></td><td>종목구분</td></tr>
+                    <tr><td><code>minVolume</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>거래량 (0:전체, 1만주, 5만주, 10만주, 20만주, 30만주, 50만주, 100만주 이상 중 선택)</td></tr>
+                    <tr><td><code>creditCondition</code></td><td><a href="#enum-KiwoomRankingInfoCreditCondition" class="enum-link">KiwoomRankingInfoCreditCondition</a></td><td><span class="required">Required</span></td><td>신용구분</td></tr>
+                    <tr><td><code>priceCondition</code></td><td><a href="#enum-KiwoomRankingInfoPriceCondition" class="enum-link">KiwoomRankingInfoPriceCondition</a></td><td><span class="optional">Optional</span></td><td>가격대 (가격 사용자조건을 지정하지 않을 때 적용)</td></tr>
+                    <tr><td><code>marketCapCondition</code></td><td><a href="#enum-KiwoomRankingInfoMarketCapCondition" class="enum-link">KiwoomRankingInfoMarketCapCondition</a></td><td><span class="optional">Optional</span></td><td>시가총액구분 (시가총액 사용자조건을 지정하지 않을 때 적용)</td></tr>
+                    <tr><td><code>minTransactionAmount</code></td><td><code>decimal</code></td><td><span class="optional">Optional</span></td><td>거래대금 (0:전체, 3천만원, 5천만원, 1억원, 3억원, 5억원, 10억원, 30억원, 50억원, 100억원, 300억원, 500억원 이상 중 선택, 거래대금 사용자조건을 지정하지 않을 때 적용)</td></tr>
+                    <tr><td><code>priceRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>가격 사용자조건 - 단위: 원</td></tr>
+                    <tr><td><code>marketCapRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>시가총액 사용자조건 - 단위: 원 (억원 단위로 환산해 전송)</td></tr>
+                    <tr><td><code>transactionAmountRange</code></td><td><code>KiwoomRankingInfoRangeCondition?</code></td><td><span class="optional">Optional</span></td><td>거래대금 사용자조건 - 단위: 원 (억원 단위로 환산해 전송)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka11370 GetKrxNxtDisparityRanksAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka11370</span><h3>GetKrxNxtDisparityRanksAsync</h3></div>
+            <p class="api-desc">KRX/NXT괴리율순위</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomRankingInfoGetKrxNxtDisparityRanks</span>&gt;&gt;
+    <span class="mname">GetKrxNxtDisparityRanksAsync</span>(
+        <a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a> <span class="pname">marketType</span>,
+        <a href="#enum-KiwoomRankingInfoDisparitySortType" class="enum-link">KiwoomRankingInfoDisparitySortType</a> <span class="pname">sortType</span>,
+        <a href="#enum-KiwoomRankingInfoTopBottomType" class="enum-link">KiwoomRankingInfoTopBottomType</a> <span class="pname">topBottomType</span>,
+        <span class="ptype">DateTime</span>? <span class="pname">date</span> = null,
+        <span class="ptype">bool</span> <span class="pname">isApplyKrxRegularClose</span> = false,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>marketType</code></td><td><a href="#enum-KiwoomRankingInfoMarketType" class="enum-link">KiwoomRankingInfoMarketType</a></td><td><span class="required">Required</span></td><td>시장구분</td></tr>
+                    <tr><td><code>sortType</code></td><td><a href="#enum-KiwoomRankingInfoDisparitySortType" class="enum-link">KiwoomRankingInfoDisparitySortType</a></td><td><span class="required">Required</span></td><td>정렬구분1 (괴리율, 괴리폭)</td></tr>
+                    <tr><td><code>topBottomType</code></td><td><a href="#enum-KiwoomRankingInfoTopBottomType" class="enum-link">KiwoomRankingInfoTopBottomType</a></td><td><span class="required">Required</span></td><td>정렬구분2 (상위, 하위)</td></tr>
+                    <tr><td><code>date</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>일자</td></tr>
+                    <tr><td><code>isApplyKrxRegularClose</code></td><td><code>bool</code></td><td><span class="optional">Optional</span></td><td>KRX정규장종가 적용 여부</td></tr>
+                </tbody></table></div></div>
+        </div>
     </div>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -4330,9 +5074,9 @@
     <div class="section" id="rankinginfo-enums">
         <div class="section-header">
             <h2>RankingInfo Enums</h2>
-            <span class="tag tag-rankinginfo">29 enums</span>
+            <span class="tag tag-rankinginfo">35 enums</span>
         </div>
-        <p class="desc">RankingInfo API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.RankingInfo</code></p>
+        <p class="desc">RankingInfo API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.RankingInfo</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomRankingInfoMarketType" class="enum-anchor"><td><code>KiwoomRankingInfoMarketType</code></td><td>시장구분</td><td><code>All</code>(0) 전체 &middot; <code>Kospi</code>(1) 코스피 &middot; <code>Kosdaq</code>(101) 코스닥</td></tr>
@@ -4364,6 +5108,12 @@
             <tr id="enum-KiwoomRankingInfoBrokerRankSortType" class="enum-anchor"><td><code>KiwoomRankingInfoBrokerRankSortType</code></td><td>정렬기준</td><td><code>Close</code>(1) 종가순 &middot; <code>Date</code>(2) 날짜순</td></tr>
             <tr id="enum-KiwoomRankingInfoInstitutionType" class="enum-anchor"><td><code>KiwoomRankingInfoInstitutionType</code></td><td>기관구분</td><td><code>FinancialInvestment</code>(1000) 금융투자 &middot; <code>Insurance</code>(2000) 보험 &middot; <code>InvestmentTrust</code>(3000) 투신 &middot; <code>Bank</code>(4000) 은행 &middot; <code>OtherFinancials</code>(5000) 기타금융 &middot; <code>PensionFund</code>(6000) 연기금 &middot; <code>Government</code>(7000) 국가 &middot; <code>OtherCorporations</code>(7100) 기타법인 &middot; <code>Foreigner</code>(9000) 외국인 &middot; <code>ForeignCompany</code>(9100) 외국계 &middot; <code>InstitutionTotal</code>(9999) 기관계</td></tr>
             <tr id="enum-KiwoomRankingInfoEqualNetTransactionRankSortType" class="enum-anchor"><td><code>KiwoomRankingInfoEqualNetTransactionRankSortType</code></td><td>정렬구분</td><td><code>Quantity</code>(1) 수량 &middot; <code>Amount</code>(2) 금액</td></tr>
+            <tr id="enum-KiwoomRankingInfoLargeTradeSortType" class="enum-anchor"><td><code>KiwoomRankingInfoLargeTradeSortType</code></td><td>정렬기준 (대량체결상위)</td><td><code>BuyTop</code>(1) 매수상위 &middot; <code>SellTop</code>(2) 매도상위</td></tr>
+            <tr id="enum-KiwoomRankingInfoCreditCondition2" class="enum-anchor"><td><code>KiwoomRankingInfoCreditCondition2</code></td><td>신용구분 (대량체결상위)</td><td><code>All</code>(0) 전체조회 &middot; <code>CreditA</code>(1) 신용융자A군 &middot; <code>CreditB</code>(2) 신용융자B군 &middot; <code>CreditC</code>(3) 신용융자C군 &middot; <code>CreditD</code>(4) 신용융자D군 &middot; <code>CreditShortSale</code>(5) 신용대주 &middot; <code>CreditE</code>(7) 신용융자E군 &middot; <code>CreditLimitExceeded</code>(8) 신용한도초과 &middot; <code>CreditAll</code>(9) 신용융자전체</td></tr>
+            <tr id="enum-KiwoomRankingInfoMarketCapCondition" class="enum-anchor"><td><code>KiwoomRankingInfoMarketCapCondition</code></td><td>시가총액구분</td><td><code>All</code>(0) 전체조회 &middot; <code>Under10B</code>(1) 1백억미만 &middot; <code>Range10BTo30B</code>(2) 1백억~3백억 &middot; <code>Range30BTo50B</code>(3) 3백억~5백억 &middot; <code>Range50BTo100B</code>(4) 5백억~1천억 &middot; <code>Over100B</code>(5) 1천억이상 &middot; <code>Range100BTo300B</code>(6) 1천억~3천억 &middot; <code>Over300B</code>(7) 3천억이상 &middot; <code>Over500B</code>(8) 5천억이상 &middot; <code>Over1T</code>(9) 1조이상</td></tr>
+            <tr id="enum-KiwoomRankingInfoTopProfitCustomerQueryType" class="enum-anchor"><td><code>KiwoomRankingInfoTopProfitCustomerQueryType</code></td><td>조회구분 (수익률상위고객매매상세)</td><td><code>ProfitRate</code>(0) 수익률 &middot; <code>Buy</code>(1) 매수 &middot; <code>Sell</code>(2) 매도 &middot; <code>NetTransaction</code>(3) 순매매 &middot; <code>AccountCount</code>(4) 계좌수 &middot; <code>Quantity</code>(5) 수량 &middot; <code>AveragePurchasePrice</code>(6) 평균매입가</td></tr>
+            <tr id="enum-KiwoomRankingInfoDisparitySortType" class="enum-anchor"><td><code>KiwoomRankingInfoDisparitySortType</code></td><td>KRX/NXT 괴리 정렬구분</td><td><code>Rate</code>(1) 괴리율 &middot; <code>Gap</code>(2) 괴리폭</td></tr>
+            <tr id="enum-KiwoomRankingInfoTopBottomType" class="enum-anchor"><td><code>KiwoomRankingInfoTopBottomType</code></td><td>상위/하위 정렬구분</td><td><code>Top</code>(1) 상위 &middot; <code>Bottom</code>(2) 하위</td></tr>
         </tbody></table></div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -4377,7 +5127,7 @@
         <p class="desc">
             대차거래 추이, 상위 종목, 종목별 대차거래, 대차거래 내역 조회 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockSecuritiesLending</code><br>
-            접근: <code>client.SecuritiesLending</code>
+            접근: <code>client.DomesticStock.SecuritiesLending</code>
         </p>
 
         <!-- ka10068 GetBorrowedTradesAsync -->
@@ -4454,7 +5204,7 @@
             <h2>SecuritiesLending Enums</h2>
             <span class="tag tag-securitieslending">1 enums</span>
         </div>
-        <p class="desc">SecuritiesLending API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.SecuritiesLending</code></p>
+        <p class="desc">SecuritiesLending API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.SecuritiesLending</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomSecuritiesLendingMarketType" class="enum-anchor"><td><code>KiwoomSecuritiesLendingMarketType</code></td><td>시장구분</td><td><code>Kospi</code>(1) 코스피 &middot; <code>Kosdaq</code>(101) 코스닥</td></tr>
@@ -4471,7 +5221,7 @@
         <p class="desc">
             공매도 추이 조회 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockShortSale</code><br>
-            접근: <code>client.ShortSale</code>
+            접근: <code>client.DomesticStock.ShortSale</code>
         </p>
 
         <!-- ka10014 GetShortsTransactionsAsync -->
@@ -4503,7 +5253,7 @@
             <h2>ShortSale Enums</h2>
             <span class="tag tag-shortsale">1 enums</span>
         </div>
-        <p class="desc">ShortSale API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.ShortSale</code></p>
+        <p class="desc">ShortSale API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.ShortSale</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomShortSaleTimeType" class="enum-anchor"><td><code>KiwoomShortSaleTimeType</code></td><td>시간구분</td><td><code>StartDate</code>(0) 시작일 &middot; <code>Period</code>(1) 기간</td></tr>
@@ -4520,7 +5270,7 @@
         <p class="desc">
             테마그룹별 조회 및 테마구성종목 조회 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockTheme</code><br>
-            접근: <code>client.Theme</code>
+            접근: <code>client.DomesticStock.Theme</code>
         </p>
 
         <!-- ka90001 GetGroupsAsync -->
@@ -4563,6 +5313,53 @@
                     <tr><td><code>daysBefore</code></td><td><code>int</code></td><td><span class="optional">Optional</span></td><td>일자구분</td></tr>
                 </tbody></table></div></div>
         </div>
+
+        <!-- ka06550 GetInfostockSectorComponentStocksAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka06550</span><h3>GetInfostockSectorComponentStocksAsync</h3></div>
+            <p class="api-desc">인포스탁 섹터 구성종목 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomThemeGetInfostockSectorComponentStocks</span>&gt;&gt;
+    <span class="mname">GetInfostockSectorComponentStocksAsync</span>(
+        <span class="ptype">string</span> <span class="pname">themeGroupCode</span>,
+        <a href="#enum-KiwoomThemeStockExchangeType" class="enum-link">KiwoomThemeStockExchangeType</a> <span class="pname">stockExchangeType</span>,
+        <span class="ptype">int</span> <span class="pname">daysBefore</span> = 1,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>themeGroupCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>테마그룹코드 (ka10106 인포스탁 테마코드 리스트 참고)</td></tr>
+                    <tr><td><code>stockExchangeType</code></td><td><a href="#enum-KiwoomThemeStockExchangeType" class="enum-link">KiwoomThemeStockExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>daysBefore</code></td><td><code>int</code></td><td><span class="optional">Optional</span></td><td>날짜구분 (1~99일)</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ka10106 GetInfostockThemeCodesAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka10106</span><h3>GetInfostockThemeCodesAsync</h3></div>
+            <p class="api-desc">인포스탁 테마코드 리스트 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomThemeGetInfostockThemeCodes</span>&gt;&gt;
+    <span class="mname">GetInfostockThemeCodesAsync</span>(<span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details">
+                <div class="info-box">파라미터 없음</div>
+            </div>
+        </div>
+
+        <!-- ka10107 GetInfostockThemeStocksAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ka10107</span><h3>GetInfostockThemeStocksAsync</h3></div>
+            <p class="api-desc">인포스탁 테마상세 종목리스트 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomThemeGetInfostockThemeStocks</span>&gt;&gt;
+    <span class="mname">GetInfostockThemeStocksAsync</span>(
+        <span class="ptype">string</span> <span class="pname">themeCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>themeCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>테마코드 (ka10106 인포스탁 테마코드 리스트 참고)</td></tr>
+                </tbody></table></div></div>
+        </div>
     </div>
 
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -4573,10 +5370,10 @@
             <h2>Theme Enums</h2>
             <span class="tag tag-theme">3 enums</span>
         </div>
-        <p class="desc">Theme API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.Theme</code></p>
+        <p class="desc">Theme API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.DomesticStock.Theme</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
-                        <tr id="enum-KiwoomThemeQueryType" class="enum-anchor"><td><code>KiwoomThemeQueryType</code></td><td>검색구분</td><td><code>All</code>(0) 전체검색 &middot; <code>Theme</code>(1) 테마검색 &middot; <code>Stock</code>(2) 종목검색</td></tr>
+                        <tr id="enum-KiwoomThemeQueryType" class="enum-anchor"><td><code>KiwoomThemeQueryType</code></td><td>검색구분</td><td><code>All</code>(0) 전체검색 &middot; <code>Theme</code>(1) 테마검색 <em>(Obsolete)</em> &middot; <code>Stock</code>(2) 종목검색</td></tr>
             <tr id="enum-KiwoomThemeChangeProfitType" class="enum-anchor"><td><code>KiwoomThemeChangeProfitType</code></td><td>등락수익구분</td><td><code>TopPeriodProfitRate</code>(1) 상위기간수익률 &middot; <code>BottomPeriodProfitRate</code>(2) 하위기간수익률 &middot; <code>TopChangeRate</code>(3) 상위등락률 &middot; <code>BottomChangeRate</code>(4) 하위등락률</td></tr>
             <tr id="enum-KiwoomThemeStockExchangeType" class="enum-anchor"><td><code>KiwoomThemeStockExchangeType</code></td><td>거래소구분</td><td><code>Krx</code>(1) KRX &middot; <code>Nxt</code>(2) NXT &middot; <code>Unified</code>(3) 통합</td></tr>
         </tbody></table></div>
@@ -4592,7 +5389,7 @@
         <p class="desc">
             관심종목 그룹 조회 관련 API입니다.<br>
             네임스페이스: <code>KiwoomRestApi.Net.Clients.DomesticStocks</code> &mdash; 클래스: <code>KiwoomRestApiClientDomesticStockWatchlist</code><br>
-            접근: <code>client.Watchlist</code>
+            접근: <code>client.DomesticStock.Watchlist</code>
         </p>
 
         <!-- ka01300 GetWatchlistGroupsAsync -->
@@ -4678,13 +5475,16 @@
 <span class="rtype">Task</span>
     <span class="mname">GetConditionSearchRequestAsync</span>(
         <span class="ptype">int</span> <span class="pname">id</span>,
-        <span class="ptype">string</span> <span class="pname">contYn</span> = null,
-        <span class="ptype">string</span> <span class="pname">nextKey</span> = null)
+        <span class="ptype">string</span> <span class="pname">contYn</span> = "",
+        <span class="ptype">string</span> <span class="pname">nextKey</span> = "",
+        <a href="#enum-KiwoomWebSocketConditionSearchExchangeType" class="enum-link">KiwoomWebSocketConditionSearchExchangeType</a> <span class="pname">exchangeType</span> = KiwoomWebSocketConditionSearchExchangeType.Krx,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>id</code></td><td><code>int</code></td><td><span class="required">Required</span></td><td>조건검색식 일련번호</td></tr>
                     <tr><td><code>contYn</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>연속조회여부</td></tr>
                     <tr><td><code>nextKey</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>연속조회키</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomWebSocketConditionSearchExchangeType" class="enum-link">KiwoomWebSocketConditionSearchExchangeType</a></td><td><span class="optional">Optional</span></td><td>거래소구분 (KRX 시세 또는 통합시세 기준 검색)</td></tr>
                 </tbody></table></div></div>
         </div>
         <!-- ka10173 GetConditionSearchRequestRealtimeAsync -->
@@ -4694,10 +5494,13 @@
             <div class="sig">
 <span class="rtype">Task</span>
     <span class="mname">GetConditionSearchRequestRealtimeAsync</span>(
-        <span class="ptype">int</span> <span class="pname">id</span>)
+        <span class="ptype">int</span> <span class="pname">id</span>,
+        <a href="#enum-KiwoomWebSocketConditionSearchExchangeType" class="enum-link">KiwoomWebSocketConditionSearchExchangeType</a> <span class="pname">exchangeType</span> = KiwoomWebSocketConditionSearchExchangeType.Krx,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
                     <tr><td><code>id</code></td><td><code>int</code></td><td><span class="required">Required</span></td><td>조건검색식 일련번호</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomWebSocketConditionSearchExchangeType" class="enum-link">KiwoomWebSocketConditionSearchExchangeType</a></td><td><span class="optional">Optional</span></td><td>거래소구분 (KRX 시세 또는 통합시세 기준 검색, 동시 사용 불가)</td></tr>
                 </tbody></table></div></div>
         </div>
         <!-- ka10174 GetConditionSearchClearAsync -->
@@ -4751,13 +5554,14 @@
     <div class="section" id="websocket-enums">
         <div class="section-header">
             <h2>WebSocket Enums</h2>
-            <span class="tag tag-websocket">2 enums</span>
+            <span class="tag tag-websocket">3 enums</span>
         </div>
         <p class="desc">WebSocket API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.WebSocket</code></p>
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
                         <tr id="enum-KiwoomWebSocketStockExchangeType" class="enum-anchor"><td><code>KiwoomWebSocketStockExchangeType</code></td><td>거래소구분</td><td><code>Unified</code>(0) 통합 &middot; <code>Krx</code>(1) KRX &middot; <code>Nxt</code>(2) NXT</td></tr>
             <tr id="enum-KiwoomWebSocketServiceName" class="enum-anchor"><td><code>KiwoomWebSocketServiceName</code></td><td>실시간시세 서비스</td><td><code>OrderTrade</code>("00") 주문체결 &middot; <code>Balance</code>("04") 잔고 &middot; <code>StockTrend</code>("0A") 주식기세 &middot; <code>StockTrade</code>("0B") 주식체결 &middot; <code>BestQuote</code>("0C") 주식우선호가 &middot; <code>OrderBook</code>("0D") 주식호가잔량 &middot; <code>AfterMarketQuote</code>("0E") 주식시간외호가 &middot; <code>DailyBroker</code>("0F") 주식당일거래원 &middot; <code>EtfNav</code>("0G") ETF NAV &middot; <code>ExpectedTrade</code>("0H") 주식예상체결 &middot; <code>InternationalGoldPrice</code>("0I") 국제금환산가격 &middot; <code>IndustryIndex</code>("0J") 업종지수 &middot; <code>IndustryChange</code>("0U") 업종등락 &middot; <code>StockInfo</code>("0g") 주식종목정보 &middot; <code>ElwTheoreticalPrice</code>("0m") ELW 이론가 &middot; <code>MarketOpenTime</code>("0s") 장시작시간 &middot; <code>ElwIndicator</code>("0u") ELW 지표 &middot; <code>ProgramTransaction</code>("0w") 종목프로그램매매 &middot; <code>ViEvent</code>("1h") VI발동/해제</td></tr>
+            <tr id="enum-KiwoomWebSocketConditionSearchExchangeType" class="enum-anchor"><td><code>KiwoomWebSocketConditionSearchExchangeType</code></td><td>조건검색 거래소구분 (시세 기준)</td><td><code>Krx</code>("K") KRX 시세 &middot; <code>Unified</code>("A") 통합시세</td></tr>
         </tbody></table></div>
     </div>
 
@@ -4940,21 +5744,21 @@
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockAccountGetTransactionHistory</span>&gt;&gt;
     <span class="mname">GetTransactionHistoryAsync</span>(
-        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
-        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
-        <a href="#enum-KiwoomUsStockAccountTransactionType" class="enum-link">KiwoomUsStockAccountTransactionType</a>? <span class="pname">transactionType</span> = null,
+        <span class="ptype">DateTime</span> <span class="pname">startDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">endDate</span>,
+        <a href="#enum-KiwoomUsStockAccountTransactionType" class="enum-link">KiwoomUsStockAccountTransactionType</a> <span class="pname">transactionType</span> = KiwoomUsStockAccountTransactionType.All,
         <a href="#enum-KiwoomUsStockInfoExchangeType" class="enum-link">KiwoomUsStockInfoExchangeType</a>? <span class="pname">exchangeType</span> = null,
         <span class="ptype">string</span>? <span class="pname">stockCode</span> = null,
-        <span class="ptype">bool</span>? <span class="pname">excludeKrwReplacementDepositWithdrawal</span> = null,
+        <span class="ptype">bool</span> <span class="pname">excludeKrwReplacementDepositWithdrawal</span> = false,
         <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
-                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>시작일자</td></tr>
-                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>종료일자</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>시작일자</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>종료일자</td></tr>
                     <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomUsStockAccountTransactionType" class="enum-link">KiwoomUsStockAccountTransactionType</a></td><td><span class="optional">Optional</span></td><td>구분</td></tr>
-                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockInfoExchangeType" class="enum-link">KiwoomUsStockInfoExchangeType</a></td><td><span class="optional">Optional</span></td><td>거래소구분</td></tr>
-                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="optional">Optional</span></td><td>종목코드</td></tr>
-                    <tr><td><code>excludeKrwReplacementDepositWithdrawal</code></td><td><code>bool?</code></td><td><span class="optional">Optional</span></td><td>원화대용입출금제외여부 (Y:제외,N:비제외)</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockInfoExchangeType" class="enum-link">KiwoomUsStockInfoExchangeType</a>?</td><td><span class="optional">Optional</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string?</code></td><td><span class="optional">Optional</span></td><td>종목코드</td></tr>
+                    <tr><td><code>excludeKrwReplacementDepositWithdrawal</code></td><td><code>bool</code></td><td><span class="optional">Optional</span></td><td>원화대용입출금제외여부 (Y:제외,N:비제외)</td></tr>
                     <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
                 </tbody></table></div></div>
         </div>
@@ -5268,13 +6072,13 @@
             <div class="sig">
 <span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockAccountGetPeriodProfitRates</span>&gt;&gt;
     <span class="mname">GetPeriodProfitRatesAsync</span>(
-        <span class="ptype">DateTime</span>? <span class="pname">fromDate</span> = null,
-        <span class="ptype">DateTime</span>? <span class="pname">toDate</span> = null,
+        <span class="ptype">DateTime</span> <span class="pname">fromDate</span>,
+        <span class="ptype">DateTime</span> <span class="pname">toDate</span>,
         <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
             </div>
             <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
-                    <tr><td><code>fromDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>조회시작일자</td></tr>
-                    <tr><td><code>toDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>조회종료일자</td></tr>
+                    <tr><td><code>fromDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회시작일자</td></tr>
+                    <tr><td><code>toDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>조회종료일자</td></tr>
                     <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
                 </tbody></table></div></div>
         </div>
@@ -5327,7 +6131,7 @@
 
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomUsStockAccountSellBuyType" class="enum-anchor"><td><code>KiwoomUsStockAccountSellBuyType</code></td><td>매도매수구분</td><td><code>All</code>(0) 전체 &middot; <code>Sell</code>(1) 매도 &middot; <code>Buy</code>(2) 매수</td></tr>
-            <tr id="enum-KiwoomUsStockAccountTransactionType" class="enum-anchor"><td><code>KiwoomUsStockAccountTransactionType</code></td><td>구분</td><td><code>All</code>("0") 전체 &middot; <code>DepositWithdrawal</code>("1") 입출금 &middot; <code>IncomingOutgoing</code>("2") 입출고 &middot; <code>Transaction</code>("3") 매매 &middot; <code>Buy</code>("4") 매수 &middot; <code>Sell</code>("5") 매도 &middot; <code>Deposit</code>("6") 입금 &middot; <code>Withdrawal</code>("7") 출금 &middot; <code>DividendDeposit</code>("8") 배당금입금 &middot; <code>ForexExchange</code>("F") 환전 &middot; <code>InOutAndForex</code>("M") 입출금+환전(매체전용) &middot; <code>ForexBuy</code>("G") 환전매수 &middot; <code>ForexSell</code>("H") 환전매도 &middot; <code>ForexSettlementIn</code>("I") 환전정산입금 &middot; <code>ForexSettlementOut</code>("J") 환전정산출금 &middot; <code>ForexAndForexSettlement</code>("K") 환전+환전정산입출금</td></tr>
+            <tr id="enum-KiwoomUsStockAccountTransactionType" class="enum-anchor"><td><code>KiwoomUsStockAccountTransactionType</code></td><td>구분</td><td><code>All</code>("0") 전체 &middot; <code>DepositWithdrawal</code>("1") 입출금 <em>(Obsolete)</em> &middot; <code>IncomingOutgoing</code>("2") 입출고 <em>(Obsolete)</em> &middot; <code>Transaction</code>("3") 매매 &middot; <code>Buy</code>("4") 매수 &middot; <code>Sell</code>("5") 매도 &middot; <code>Deposit</code>("6") 입금 <em>(Obsolete)</em> &middot; <code>Withdrawal</code>("7") 출금 <em>(Obsolete)</em> &middot; <code>DividendDeposit</code>("8") 배당금입금 <em>(Obsolete)</em> &middot; <code>ForexExchange</code>("F") 환전 <em>(Obsolete)</em> &middot; <code>InOutAndForex</code>("M") 입출금+환전(매체전용) <em>(Obsolete)</em> &middot; <code>ForexBuy</code>("G") 환전매수 <em>(Obsolete)</em> &middot; <code>ForexSell</code>("H") 환전매도 <em>(Obsolete)</em> &middot; <code>ForexSettlementIn</code>("I") 환전정산입금 <em>(Obsolete)</em> &middot; <code>ForexSettlementOut</code>("J") 환전정산출금 <em>(Obsolete)</em> &middot; <code>ForexAndForexSettlement</code>("K") 환전+환전정산입출금 <em>(Obsolete)</em></td></tr>
             <tr id="enum-KiwoomUsStockAccountCommissionInclusionType" class="enum-anchor"><td><code>KiwoomUsStockAccountCommissionInclusionType</code></td><td>수수료포함구분</td><td><code>Excluded</code>(0) 미포함 &middot; <code>Included</code>(1) 포함</td></tr>
             <tr id="enum-KiwoomUsStockAccountExchangeRateType" class="enum-anchor"><td><code>KiwoomUsStockAccountExchangeRateType</code></td><td>환율구분</td><td><code>BaseExchangeRate</code>(0) 기준환율 &middot; <code>AccountAppliedExchangeRate</code>(1) 계좌적용환율 &middot; <code>PreviousDayFinalExchangeRate</code>(2) 전일최종환율</td></tr>
             <tr id="enum-KiwoomUsStockAccountOrderQueryType" class="enum-anchor"><td><code>KiwoomUsStockAccountOrderQueryType</code></td><td>조회구분</td><td><code>OrderAscending</code>(1) 주문순 &middot; <code>OrderDescending</code>(2) 주문역순 &middot; <code>UnfilledAscending</code>(3) 미체결주문순 &middot; <code>UnfilledDescending</code>(4) 미체결역순 &middot; <code>FilledAscending</code>(5) 체결주문순 &middot; <code>FilledDescending</code>(6) 체결역순</td></tr>
@@ -5600,6 +6404,20 @@
                     <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
                 </tbody></table></div></div>
         </div>
+    </div>
+    <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
+
+    <!-- ============ UsStock Exchange Enums ============ -->
+    <div class="section" id="usstock-exchange-enums">
+        <div class="section-header">
+            <h2>UsStock Exchange Enums</h2>
+            <span class="tag tag-usstock">1 enums</span>
+        </div>
+        <p class="desc">UsStock Exchange API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.UsStock.Exchange</code></p>
+
+        <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
+            <tr id="enum-KiwoomUsStockExchangeType" class="enum-anchor"><td><code>KiwoomUsStockExchangeType</code></td><td>환전구분</td><td><code>KrwToUsd</code>("1") 원화(KRW)-&gt;달러(USD) &middot; <code>UsdToKrw</code>("2") 달러(USD)-&gt;원화(KRW)</td></tr>
+        </tbody></table></div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
 
@@ -5978,17 +6796,164 @@
                     <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
                 </tbody></table></div></div>
         </div>
+
+        <!-- ust21200 ReserveBuyOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ust21200</span><h3>ReserveBuyOrderAsync</h3></div>
+            <p class="api-desc">미국주식 예약 매수주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockOrderReserveOrder</span>&gt;&gt;
+    <span class="mname">ReserveBuyOrderAsync</span>(
+        <a href="#enum-KiwoomUsStockOrderReservationType" class="enum-link">KiwoomUsStockOrderReservationType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a> <span class="pname">exchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderQuantity</span>,
+        <a href="#enum-KiwoomUsStockOrderTransactionType" class="enum-link">KiwoomUsStockOrderTransactionType</a> <span class="pname">transactionType</span>,
+        <span class="ptype">decimal</span>? <span class="pname">orderPrice</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                예약주문 입력 시에는 매수증거금, 잔고, 주문가격 제한폭 등을 체크하지 않으므로 실제 주문 처리 시 거부될 수 있습니다. 정규장 개시 후 접수한 예약주문은 익일 정규장에 접수됩니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationType" class="enum-link">KiwoomUsStockOrderReservationType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderQuantity</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문수량</td></tr>
+                    <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomUsStockOrderTransactionType" class="enum-link">KiwoomUsStockOrderTransactionType</a></td><td><span class="required">Required</span></td><td>매매구분 (지정가, 시장가, LOC, VWAP 시장가, TWAP 시장가, VWAP 지정가, TWAP 지정가)</td></tr>
+                    <tr><td><code>orderPrice</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>주문단가 (지정가 계열 매매구분 시 필수)</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기간예약시작일자 (기간예약 시)</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기간예약종료일자 (기간예약 시)</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ust21201 ReserveSellOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ust21201</span><h3>ReserveSellOrderAsync</h3></div>
+            <p class="api-desc">미국주식 예약 매도주문</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockOrderReserveOrder</span>&gt;&gt;
+    <span class="mname">ReserveSellOrderAsync</span>(
+        <a href="#enum-KiwoomUsStockOrderReservationType" class="enum-link">KiwoomUsStockOrderReservationType</a> <span class="pname">reservationType</span>,
+        <a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a> <span class="pname">exchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">decimal</span> <span class="pname">orderQuantity</span>,
+        <a href="#enum-KiwoomUsStockOrderTransactionType" class="enum-link">KiwoomUsStockOrderTransactionType</a> <span class="pname">transactionType</span>,
+        <span class="ptype">decimal</span>? <span class="pname">orderPrice</span> = null,
+        <span class="ptype">decimal</span>? <span class="pname">stopPrice</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">startDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">endDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="info-box">
+                예약주문 입력 시에는 매수증거금, 잔고, 주문가격 제한폭 등을 체크하지 않으므로 실제 주문 처리 시 거부될 수 있습니다. 정규장 개시 후 접수한 예약주문은 익일 정규장에 접수됩니다.
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationType" class="enum-link">KiwoomUsStockOrderReservationType</a></td><td><span class="required">Required</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>orderQuantity</code></td><td><code>decimal</code></td><td><span class="required">Required</span></td><td>주문수량</td></tr>
+                    <tr><td><code>transactionType</code></td><td><a href="#enum-KiwoomUsStockOrderTransactionType" class="enum-link">KiwoomUsStockOrderTransactionType</a></td><td><span class="required">Required</span></td><td>매매구분</td></tr>
+                    <tr><td><code>orderPrice</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>주문단가 (지정가 계열 매매구분 시 필수)</td></tr>
+                    <tr><td><code>stopPrice</code></td><td><code>decimal?</code></td><td><span class="optional">Optional</span></td><td>STOP가격 (STOP, STOP LIMIT 매매구분 시 필수)</td></tr>
+                    <tr><td><code>startDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기간예약시작일자 (기간예약 시)</td></tr>
+                    <tr><td><code>endDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>기간예약종료일자 (기간예약 시)</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ust21203 CancelReservedOrderAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ust21203</span><h3>CancelReservedOrderAsync</h3></div>
+            <p class="api-desc">미국주식 예약주문 취소</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockOrderCancelReservedOrder</span>&gt;&gt;
+    <span class="mname">CancelReservedOrderAsync</span>(
+        <span class="ptype">DateTime</span> <span class="pname">reservationDate</span>,
+        <span class="ptype">string</span> <span class="pname">reservationOrderId</span>,
+        <a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a> <span class="pname">exchangeType</span>,
+        <span class="ptype">string</span> <span class="pname">stockCode</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>reservationDate</code></td><td><code>DateTime</code></td><td><span class="required">Required</span></td><td>예약일</td></tr>
+                    <tr><td><code>reservationOrderId</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>예약주문번호</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a></td><td><span class="required">Required</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string</code></td><td><span class="required">Required</span></td><td>종목코드</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ust21204 GetDailyReservedOrdersAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ust21204</span><h3>GetDailyReservedOrdersAsync</h3></div>
+            <p class="api-desc">미국주식 일자별 예약내역 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockOrderGetDailyReservedOrders</span>&gt;&gt;
+    <span class="mname">GetDailyReservedOrdersAsync</span>(
+        <a href="#enum-KiwoomUsStockOrderReservationQueryType" class="enum-link">KiwoomUsStockOrderReservationQueryType</a> <span class="pname">reservationType</span>,
+        <span class="ptype">DateTime</span>? <span class="pname">orderSendDate</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationQueryType" class="enum-link">KiwoomUsStockOrderReservationQueryType</a></td><td><span class="required">Required</span></td><td>예약주문구분 (PeriodAll은 사용할 수 없음)</td></tr>
+                    <tr><td><code>orderSendDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>주문전송일 (미입력시 당일)</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
+
+        <!-- ust21205 GetReservedOrdersAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">ust21205</span><h3>GetReservedOrdersAsync</h3></div>
+            <p class="api-desc">미국주식 예약주문 내역조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockOrderGetReservedOrders</span>&gt;&gt;
+    <span class="mname">GetReservedOrdersAsync</span>(
+        <span class="ptype">DateTime</span>? <span class="pname">fromDate</span> = null,
+        <span class="ptype">DateTime</span>? <span class="pname">toDate</span> = null,
+        <span class="ptype">string</span>? <span class="pname">fromReservationOrderId</span> = null,
+        <a href="#enum-KiwoomUsStockOrderReservationQueryType" class="enum-link">KiwoomUsStockOrderReservationQueryType</a>? <span class="pname">reservationType</span> = null,
+        <a href="#enum-KiwoomUsStockOrderReservationCancelType" class="enum-link">KiwoomUsStockOrderReservationCancelType</a>? <span class="pname">cancelType</span> = null,
+        <a href="#enum-KiwoomUsStockOrderReservationProcessType" class="enum-link">KiwoomUsStockOrderReservationProcessType</a>? <span class="pname">processType</span> = null,
+        <a href="#enum-KiwoomUsStockAccountSellBuyType" class="enum-link">KiwoomUsStockAccountSellBuyType</a>? <span class="pname">sellBuyType</span> = null,
+        <a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a>? <span class="pname">exchangeType</span> = null,
+        <span class="ptype">string</span>? <span class="pname">stockCode</span> = null,
+        <a href="#enum-KiwoomUsStockOrderReservationDateType" class="enum-link">KiwoomUsStockOrderReservationDateType</a>? <span class="pname">dateType</span> = null,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>fromDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>시작예약일자 (미입력시 당일)</td></tr>
+                    <tr><td><code>toDate</code></td><td><code>DateTime?</code></td><td><span class="optional">Optional</span></td><td>종료예약일자 (미입력시 당일)</td></tr>
+                    <tr><td><code>fromReservationOrderId</code></td><td><code>string?</code></td><td><span class="optional">Optional</span></td><td>시작예약번호</td></tr>
+                    <tr><td><code>reservationType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationQueryType" class="enum-link">KiwoomUsStockOrderReservationQueryType</a>?</td><td><span class="optional">Optional</span></td><td>예약주문구분</td></tr>
+                    <tr><td><code>cancelType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationCancelType" class="enum-link">KiwoomUsStockOrderReservationCancelType</a>?</td><td><span class="optional">Optional</span></td><td>예약취소구분</td></tr>
+                    <tr><td><code>processType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationProcessType" class="enum-link">KiwoomUsStockOrderReservationProcessType</a>?</td><td><span class="optional">Optional</span></td><td>예약처리구분</td></tr>
+                    <tr><td><code>sellBuyType</code></td><td><a href="#enum-KiwoomUsStockAccountSellBuyType" class="enum-link">KiwoomUsStockAccountSellBuyType</a>?</td><td><span class="optional">Optional</span></td><td>매도수구분</td></tr>
+                    <tr><td><code>exchangeType</code></td><td><a href="#enum-KiwoomUsStockOrderExchangeType" class="enum-link">KiwoomUsStockOrderExchangeType</a>?</td><td><span class="optional">Optional</span></td><td>거래소구분</td></tr>
+                    <tr><td><code>stockCode</code></td><td><code>string?</code></td><td><span class="optional">Optional</span></td><td>종목코드 (미입력시 전체)</td></tr>
+                    <tr><td><code>dateType</code></td><td><a href="#enum-KiwoomUsStockOrderReservationDateType" class="enum-link">KiwoomUsStockOrderReservationDateType</a>?</td><td><span class="optional">Optional</span></td><td>기준일구분</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
     <div class="section" id="usstock-order-enums">
         <div class="section-header">
             <h2>UsStock Order Enums</h2>
-            <span class="tag tag-usstock">2 enums</span>
+            <span class="tag tag-usstock">7 enums</span>
         </div>
         <p class="desc">UsStock Order API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.UsStock.Order</code></p>
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
             <tr id="enum-KiwoomUsStockOrderExchangeType" class="enum-anchor"><td><code>KiwoomUsStockOrderExchangeType</code></td><td>거래소구분</td><td><code>Amex</code>("NA") AMEX &middot; <code>Nasdaq</code>("ND") NASDAQ &middot; <code>Nyse</code>("NY") NYSE</td></tr>
             <tr id="enum-KiwoomUsStockOrderTransactionType" class="enum-anchor"><td><code>KiwoomUsStockOrderTransactionType</code></td><td>해외매매구분</td><td><code>Limit</code>("00") 지정가 &middot; <code>Market</code>("03") 시장가 &middot; <code>VwapLimit</code>("26") VWAP지정가 &middot; <code>TwapLimit</code>("27") TWAP지정가 &middot; <code>Loc</code>("30") LOC &middot; <code>Moc</code>("33") MOC &middot; <code>StopLimit</code>("34") STOP LIMIT &middot; <code>Stop</code>("35") STOP &middot; <code>VwapMarket</code>("36") VWAP시장가 &middot; <code>TwapMarket</code>("37") TWAP시장가</td></tr>
+            <tr id="enum-KiwoomUsStockOrderReservationType" class="enum-anchor"><td><code>KiwoomUsStockOrderReservationType</code></td><td>예약주문구분</td><td><code>Normal</code>(1) 일반예약 &middot; <code>PeriodRemaining</code>(2) 기간예약(잔량주문) &middot; <code>PeriodFixedQuantity</code>(3) 기간예약(지정수량주문)</td></tr>
+            <tr id="enum-KiwoomUsStockOrderReservationQueryType" class="enum-anchor"><td><code>KiwoomUsStockOrderReservationQueryType</code></td><td>예약주문구분 (조회용)</td><td><code>All</code>(0) 전체 &middot; <code>Normal</code>(1) 일반예약 &middot; <code>PeriodRemaining</code>(2) 기간예약(잔량주문) &middot; <code>PeriodFixedQuantity</code>(3) 기간예약(지정수량주문) &middot; <code>PeriodAll</code>(4) 기간예약(전체) - 예약주문 내역조회(ust21205)에서만 사용</td></tr>
+            <tr id="enum-KiwoomUsStockOrderReservationDateType" class="enum-anchor"><td><code>KiwoomUsStockOrderReservationDateType</code></td><td>기준일구분 (예약주문 내역조회)</td><td><code>OrderSendDate</code>(0) 주문전송일 &middot; <code>ReservationDate</code>(1) 예약등록일</td></tr>
+            <tr id="enum-KiwoomUsStockOrderReservationCancelType" class="enum-anchor"><td><code>KiwoomUsStockOrderReservationCancelType</code></td><td>예약취소구분</td><td><code>All</code>("0") 전체 &middot; <code>Canceled</code>("Y") 취소 &middot; <code>NotCanceled</code>("N") 미취소</td></tr>
+            <tr id="enum-KiwoomUsStockOrderReservationProcessType" class="enum-anchor"><td><code>KiwoomUsStockOrderReservationProcessType</code></td><td>예약처리구분</td><td><code>All</code>("%") 전체 &middot; <code>Unprocessed</code>("0") 미처리 &middot; <code>ProcessedOrError</code>("1") 처리 및 오류</td></tr>
         </tbody></table></div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
@@ -6876,12 +7841,28 @@
                     <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
                 </tbody></table></div></div>
         </div>
+
+        <!-- usa10103 GetStockMemosAsync -->
+        <div class="api-card">
+            <div class="api-card-header"><span class="api-id">usa10103</span><h3>GetStockMemosAsync</h3></div>
+            <p class="api-desc">미국주식 종목메모 조회</p>
+            <div class="sig">
+<span class="rtype">Task</span>&lt;<span class="rtype">KiwoomRestApiResponse</span>&lt;<span class="rtype">KiwoomUsStockInfoGetStockMemos</span>&gt;&gt;
+    <span class="mname">GetStockMemosAsync</span>(
+        <span class="ptype">IEnumerable&lt;(<a href="#enum-KiwoomUsStockInfoExchangeType" class="enum-link">KiwoomUsStockInfoExchangeType</a>, string)&gt;</span> <span class="pname">stocks</span>,
+        <span class="ptype">CancellationToken</span> <span class="pname">cancellationToken</span> = default)
+            </div>
+            <div class="api-card-details"><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+                    <tr><td><code>stocks</code></td><td><code>IEnumerable&lt;(<a href="#enum-KiwoomUsStockInfoExchangeType" class="enum-link">KiwoomUsStockInfoExchangeType</a>, string)&gt;</code></td><td><span class="required">Required</span></td><td>조회할 종목 (거래소구분, 종목코드) - 최대 100개, 거래소구분은 All(%)을 사용할 수 없음</td></tr>
+                    <tr><td><code>cancellationToken</code></td><td><code>CancellationToken</code></td><td><span class="optional">Optional</span></td><td>취소 토큰</td></tr>
+                </tbody></table></div></div>
+        </div>
     </div>
     <hr style="border:none; border-top:1px solid var(--border); margin:48px 0;">
     <div class="section" id="usstock-info-enums">
         <div class="section-header">
             <h2>UsStock Info Enums</h2>
-            <span class="tag tag-usstock">20 enums</span>
+            <span class="tag tag-usstock">21 enums</span>
         </div>
         <p class="desc">UsStock Info API에서 사용하는 열거형 타입입니다. 네임스페이스: <code>KiwoomRestApi.Net.Enums.UsStock.StockInfo</code></p>
         <div class="table-wrap"><table><thead><tr><th>Enum</th><th>Description</th><th>Members</th></tr></thead><tbody>
