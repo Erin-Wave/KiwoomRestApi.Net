@@ -5,6 +5,7 @@ using KiwoomRestApi.Net.Enums.DomesticStock.CreditOrder;
 using KiwoomRestApi.Net.Enums.DomesticStock.Elw;
 using KiwoomRestApi.Net.Enums.DomesticStock.Etf;
 using KiwoomRestApi.Net.Enums.DomesticStock.ForeignInstitution;
+using KiwoomRestApi.Net.Enums.DomesticStock.Fractional;
 using KiwoomRestApi.Net.Enums.DomesticStock.Industry;
 using KiwoomRestApi.Net.Enums.DomesticStock.MarketCondition;
 using KiwoomRestApi.Net.Enums.DomesticStock.Order;
@@ -295,6 +296,82 @@ namespace KiwoomRestApi.Net.Tests
 			var result = await client.Order.CancelOrderAsync(domesticStockExchangeType, originalOrderId, stockCode, cancelQuantity);
 
 			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문이 접수되므로 수동으로만 실행")]
+		[TestCase(KiwoomOrderType.Buy, KiwoomOrderReservationType.Normal, KiwoomOrderDomesticStockExchangeType.Krx, "005930", 1.0, KiwoomOrderReservationTransactionType.Limit, 50000.0)]
+		[TestCase(KiwoomOrderType.Sell, KiwoomOrderReservationType.Normal, KiwoomOrderDomesticStockExchangeType.Krx, "005930", 1.0, KiwoomOrderReservationTransactionType.Limit, 999000.0)]
+		public async Task ReserveOrderAsync(KiwoomOrderType orderType, KiwoomOrderReservationType reservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType, string stockCode, decimal orderQuantity, KiwoomOrderReservationTransactionType transactionType, decimal? orderPrice)
+		{
+			var result = await client.DomesticStock.Order.ReserveOrderAsync(orderType, reservationType, domesticStockExchangeType, stockCode, orderQuantity, transactionType, orderPrice);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문이 접수되므로 수동으로만 실행")]
+		[Test]
+		public async Task ReservePeriodOrderAsync()
+		{
+			var startDate = DateTime.Today.AddDays(1);
+			var result = await client.DomesticStock.Order.ReserveOrderAsync(KiwoomOrderType.Buy, KiwoomOrderReservationType.PeriodRemaining, KiwoomOrderDomesticStockExchangeType.Krx, "005930", 1, KiwoomOrderReservationTransactionType.Limit, 50000, startDate, startDate.AddDays(3));
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문이 접수되므로 수동으로만 실행")]
+		[TestCase(KiwoomOrderReservationCreditDealType.SelfLoanBuy, KiwoomOrderReservationType.Normal, KiwoomOrderDomesticStockExchangeType.Krx, "005930", 1.0, KiwoomOrderReservationTransactionType.Limit, 50000.0)]
+		public async Task ReserveCreditOrderAsync(KiwoomOrderReservationCreditDealType creditDealType, KiwoomOrderReservationType reservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType, string stockCode, decimal orderQuantity, KiwoomOrderReservationTransactionType transactionType, decimal? orderPrice)
+		{
+			var result = await client.DomesticStock.Order.ReserveCreditOrderAsync(creditDealType, reservationType, domesticStockExchangeType, stockCode, orderQuantity, transactionType, orderPrice: orderPrice);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문을 취소하므로 수동으로만 실행")]
+		[TestCase("0000001", KiwoomOrderReservationType.Normal)]
+		public async Task CancelReservedOrderAsync(string registerSequence, KiwoomOrderReservationType reservationType)
+		{
+			var nextDay = DateTime.Today.AddDays(1);
+			var result = await client.DomesticStock.Order.CancelReservedOrderAsync(nextDay, nextDay, registerSequence, reservationType);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문을 정정하므로 수동으로만 실행")]
+		[TestCase("0000001", KiwoomOrderReservationTransactionType.Limit, "005930", 51000.0, KiwoomOrderReservationType.Normal, KiwoomOrderDomesticStockExchangeType.Krx)]
+		public async Task ModifyReservedOrderPriceAsync(string registerSequence, KiwoomOrderReservationTransactionType transactionType, string stockCode, decimal orderPrice, KiwoomOrderReservationType originalReservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType)
+		{
+			var result = await client.DomesticStock.Order.ModifyReservedOrderPriceAsync(DateTime.Today.AddDays(1), registerSequence, transactionType, stockCode, orderPrice, originalReservationType, domesticStockExchangeType);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 예약주문을 정정하므로 수동으로만 실행")]
+		[TestCase("0000001", "005930", KiwoomOrderReservationType.PeriodRemaining, KiwoomOrderDomesticStockExchangeType.Krx)]
+		public async Task ModifyReservedOrderEndDateAsync(string registerSequence, string stockCode, KiwoomOrderReservationType originalReservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType)
+		{
+			var startDate = DateTime.Today.AddDays(1);
+			var result = await client.DomesticStock.Order.ModifyReservedOrderEndDateAsync(startDate, registerSequence, stockCode, startDate, startDate.AddDays(7), originalReservationType, domesticStockExchangeType);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[TestCase(KiwoomOrderReservationQueryType.All, KiwoomOrderDomesticStockExchangeType.Krx)]
+		[TestCase(KiwoomOrderReservationQueryType.Normal, KiwoomOrderDomesticStockExchangeType.Nxt)]
+		public async Task GetDailyReservedOrdersAsync(KiwoomOrderReservationQueryType reservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType)
+		{
+			var result = await client.DomesticStock.Order.GetDailyReservedOrdersAsync(DateTime.Today, reservationType, domesticStockExchangeType);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(KiwoomOrderReservationDateType.OrderSendDate, KiwoomOrderReservationQueryType.All, KiwoomOrderDomesticStockExchangeType.Krx, false)]
+		[TestCase(KiwoomOrderReservationDateType.RegisterDate, KiwoomOrderReservationQueryType.All, KiwoomOrderDomesticStockExchangeType.Krx, true)]
+		public async Task GetReservedOrdersAsync(KiwoomOrderReservationDateType dateType, KiwoomOrderReservationQueryType reservationType, KiwoomOrderDomesticStockExchangeType domesticStockExchangeType, bool isUnprocessedOnly)
+		{
+			var result = await client.DomesticStock.Order.GetReservedOrdersAsync(dateType, reservationType, domesticStockExchangeType, DateTime.Today, isUnprocessedOnly);
+
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
 		}
 		#endregion
 
@@ -862,12 +939,16 @@ namespace KiwoomRestApi.Net.Tests
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
 		}
 
-		[TestCase("005930", "2025-08-01", KiwoomStockInfoMarginLoanType.Loan)]
-		public async Task GetStockInfoAsync(string stockCode, string dateStr, KiwoomStockInfoMarginLoanType marginLoanType)
+		[TestCase("005930")]
+		[TestCase("005930_NX")]
+		public async Task GetStockInfoAsync(string stockCode)
 		{
-			var date = DateTime.Parse(dateStr);
-			var result = await client.StockInfo.GetStockInfoAsync(stockCode, date, marginLoanType);
-			Assert.That(result.ReturnCode, Is.EqualTo(0));
+			var result = await client.DomesticStock.StockInfo.GetStockInfoAsync(stockCode);
+			Assert.Multiple(() =>
+			{
+				Assert.That(result.ReturnCode, Is.EqualTo(0));
+				Assert.That(result.Data?.StockCode, Is.Not.Null.And.Not.Empty);
+			});
 		}
 
 		[TestCase("005930")]
@@ -949,8 +1030,9 @@ namespace KiwoomRestApi.Net.Tests
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
 		}
 
-		[TestCase(KiwoomStockInfoChangeSortType.Open, 0, KiwoomStockInfoMarketType.Kospi, true, KiwoomStockInfoStockCondition.All, KiwoomStockInfoCreditCondition.All, KiwoomStockInfoPriceCondition.All, KiwoomStockInfoChangeCondition.Top, KiwoomStockInfoStockExchangeType.Krx)]
-		public async Task GetOpenChangeRatesAsync(KiwoomStockInfoChangeSortType sortType, decimal minVolume, KiwoomStockInfoMarketType marketType, bool isIncludeUpDown, KiwoomStockInfoStockCondition stockCondition, KiwoomStockInfoCreditCondition creditCondition, KiwoomStockInfoPriceCondition tradeAmountCondition, KiwoomStockInfoChangeCondition changeCondition, KiwoomStockInfoStockExchangeType stockExchangeType)
+		[TestCase(KiwoomStockInfoChangeSortType.Open, 0, KiwoomStockInfoMarketType.Kospi, true, KiwoomStockInfoStockCondition.All, KiwoomStockInfoCreditCondition.All, KiwoomStockInfoTransactionAmountCondition.All, KiwoomStockInfoChangeCondition.Top, KiwoomStockInfoStockExchangeType.Krx)]
+		[TestCase(KiwoomStockInfoChangeSortType.High, 10_000, KiwoomStockInfoMarketType.Kosdaq, false, KiwoomStockInfoStockCondition.All, KiwoomStockInfoCreditCondition.All, KiwoomStockInfoTransactionAmountCondition.Over1B, KiwoomStockInfoChangeCondition.Bottom, KiwoomStockInfoStockExchangeType.Unified)]
+		public async Task GetOpenChangeRatesAsync(KiwoomStockInfoChangeSortType sortType, decimal minVolume, KiwoomStockInfoMarketType marketType, bool isIncludeUpDown, KiwoomStockInfoStockCondition stockCondition, KiwoomStockInfoCreditCondition creditCondition, KiwoomStockInfoTransactionAmountCondition tradeAmountCondition, KiwoomStockInfoChangeCondition changeCondition, KiwoomStockInfoStockExchangeType stockExchangeType)
 		{
 			var result = await client.StockInfo.GetOpenChangeRatesAsync(sortType, minVolume, marketType, isIncludeUpDown, stockCondition, creditCondition, tradeAmountCondition, changeCondition, stockExchangeType);
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
@@ -1251,6 +1333,7 @@ namespace KiwoomRestApi.Net.Tests
 		}
 
 		[TestCase("2025-08-25", "005930", KiwoomMarketConditionAmountQuantityType.Amount)]
+		[TestCase("2026-12-09", "005930_AL", KiwoomMarketConditionAmountQuantityType.Amount)]
 		public async Task GetStockTimeProgramTradeTrendsAsync(string dateStr, string stockCode, KiwoomMarketConditionAmountQuantityType amountQuantityType)
 		{
 			var date = DateTime.Parse(dateStr);
@@ -1267,6 +1350,7 @@ namespace KiwoomRestApi.Net.Tests
 		}
 
 		[TestCase("2025-08-25", "005930", KiwoomMarketConditionAmountQuantityType.Quantity)]
+		[TestCase("2026-12-09", "005930_AL", KiwoomMarketConditionAmountQuantityType.Quantity)]
 		public async Task GetStockDailyProgramTradeTrendsAsync(string dateStr, string stockCode, KiwoomMarketConditionAmountQuantityType amountQuantityType)
 		{
 			var date = DateTime.Parse(dateStr);
@@ -1480,6 +1564,32 @@ namespace KiwoomRestApi.Net.Tests
 			var result = await client.DomesticStock.RankingInfo.GetTopProfitCustomerTransactionDetailsAsync(queryType, stockExchangeType, stockCode);
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
 		}
+
+		[TestCase(KiwoomRankingInfoMarketType.All, KiwoomRankingInfoChangeSortType.UpRate, false, KiwoomRankingInfoStockCondition.All, 0, KiwoomRankingInfoCreditCondition.All)]
+		[TestCase(KiwoomRankingInfoMarketType.Kosdaq, KiwoomRankingInfoChangeSortType.DownRate, true, KiwoomRankingInfoStockCondition.ExcludeEtfEtNSpac, 10_000, KiwoomRankingInfoCreditCondition.CreditAll)]
+		public async Task GetAfterMarketChangeRateTopsAsync(KiwoomRankingInfoMarketType marketType, KiwoomRankingInfoChangeSortType sortType, bool isIncludeUpDown, KiwoomRankingInfoStockCondition stockCondition, decimal minVolume, KiwoomRankingInfoCreditCondition creditCondition)
+		{
+			var result = await client.DomesticStock.RankingInfo.GetAfterMarketChangeRateTopsAsync(marketType, sortType, isIncludeUpDown, stockCondition, minVolume, creditCondition);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[Test]
+		public async Task GetAfterMarketChangeRateTopsWithRangeAsync()
+		{
+			var priceRange = new KiwoomRankingInfoRangeCondition { Min = 10_000, Max = 100_000 };
+			var transactionAmountRange = new KiwoomRankingInfoRangeCondition { Min = 100_000_000, IsMinInclusive = true };
+			var result = await client.DomesticStock.RankingInfo.GetAfterMarketChangeRateTopsAsync(KiwoomRankingInfoMarketType.Kospi, KiwoomRankingInfoChangeSortType.UpRate, false, KiwoomRankingInfoStockCondition.All, 0, KiwoomRankingInfoCreditCondition.All, priceRange: priceRange, transactionAmountRange: transactionAmountRange);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(KiwoomRankingInfoMarketType.All, KiwoomRankingInfoDisparitySortType.Rate, KiwoomRankingInfoTopBottomType.Top, "", false)]
+		[TestCase(KiwoomRankingInfoMarketType.Kospi, KiwoomRankingInfoDisparitySortType.Gap, KiwoomRankingInfoTopBottomType.Bottom, "2026-12-09", true)]
+		public async Task GetKrxNxtDisparityRanksAsync(KiwoomRankingInfoMarketType marketType, KiwoomRankingInfoDisparitySortType sortType, KiwoomRankingInfoTopBottomType topBottomType, string dateStr, bool isApplyKrxRegularClose)
+		{
+			DateTime? date = string.IsNullOrEmpty(dateStr) ? null : DateTime.Parse(dateStr);
+			var result = await client.DomesticStock.RankingInfo.GetKrxNxtDisparityRanksAsync(marketType, sortType, topBottomType, date, isApplyKrxRegularClose);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
 		#endregion
 
 		#region Industry
@@ -1551,6 +1661,32 @@ namespace KiwoomRestApi.Net.Tests
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
 		}
 
+		[Test]
+		public async Task GetInfostockThemeCodesAsync()
+		{
+			var result = await client.DomesticStock.Theme.GetInfostockThemeCodesAsync();
+			Assert.Multiple(() =>
+			{
+				Assert.That(result.ReturnCode, Is.EqualTo(0));
+				Assert.That(result.Data?.Items, Is.Not.Null.And.Not.Empty);
+			});
+		}
+
+		[TestCase("064")]
+		public async Task GetInfostockThemeStocksAsync(string themeCode)
+		{
+			var result = await client.DomesticStock.Theme.GetInfostockThemeStocksAsync(themeCode);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase("064", KiwoomThemeStockExchangeType.Unified, 2)]
+		[TestCase("012", KiwoomThemeStockExchangeType.Krx, 1)]
+		public async Task GetInfostockSectorComponentStocksAsync(string themeGroupCode, KiwoomThemeStockExchangeType stockExchangeType, int daysBefore)
+		{
+			var result = await client.DomesticStock.Theme.GetInfostockSectorComponentStocksAsync(themeGroupCode, stockExchangeType, daysBefore);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
 		#endregion
 
 		#region Watchlist
@@ -1567,6 +1703,88 @@ namespace KiwoomRestApi.Net.Tests
 		{
 			var result = await client.Watchlist.GetWatchlistGroupDetailsAsync(groupCode);
 			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+		#endregion
+
+		#region Fractional
+		[TestCase(KiwoomFractionalMarketType.All)]
+		[TestCase(KiwoomFractionalMarketType.Kospi)]
+		[TestCase(KiwoomFractionalMarketType.Kosdaq)]
+		public async Task GetFractionalAvailableStocksAsync(KiwoomFractionalMarketType marketType)
+		{
+			var result = await client.DomesticStock.Fractional.GetAvailableStocksAsync(marketType);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase("005930")]
+		[TestCase("000660")]
+		public async Task GetFractionalOrderAvailabilityAsync(string stockCode)
+		{
+			var result = await client.DomesticStock.Fractional.GetOrderAvailabilityAsync(stockCode);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(KiwoomOrderType.Buy, "005930")]
+		[TestCase(KiwoomOrderType.Sell, "005930")]
+		public async Task GetFractionalAvailableOrderAmountAsync(KiwoomOrderType orderType, string stockCode)
+		{
+			var result = await client.DomesticStock.Fractional.GetAvailableOrderAmountAsync(orderType, stockCode);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(false)]
+		[TestCase(true)]
+		public async Task GetFractionalBalancesAsync(bool isExcludeDelisted)
+		{
+			var result = await client.DomesticStock.Fractional.GetBalancesAsync(isExcludeDelisted);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(KiwoomFractionalSellBuyType.All, "")]
+		[TestCase(KiwoomFractionalSellBuyType.Buy, "005930")]
+		public async Task GetFractionalUnfilledOrdersAsync(KiwoomFractionalSellBuyType sellBuyType, string stockCode)
+		{
+			var result = await client.DomesticStock.Fractional.GetUnfilledOrdersAsync(sellBuyType, stockCode);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[Test]
+		public async Task GetFractionalFilledDistributionsAsync()
+		{
+			var result = await client.DomesticStock.Fractional.GetFilledDistributionsAsync(DateTime.Today.AddMonths(-1), DateTime.Today);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[TestCase(KiwoomFractionalConversionStatus.All)]
+		[TestCase(KiwoomFractionalConversionStatus.Completed)]
+		public async Task GetFractionalConversionsAsync(KiwoomFractionalConversionStatus status)
+		{
+			var result = await client.DomesticStock.Fractional.GetConversionsAsync(DateTime.Today.AddMonths(-3), DateTime.Today, status);
+			Assert.That(result.ReturnCode, Is.EqualTo(0));
+		}
+
+		[Explicit("실제 소수점 주문이 접수되므로 수동으로만 실행")]
+		[TestCase("005930", 10000.0)]
+		public async Task PlaceFractionalBuyOrderAsync(string stockCode, decimal orderAmount)
+		{
+			var result = await client.DomesticStock.Fractional.PlaceBuyOrderAsync(stockCode, orderAmount);
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 소수점 주문이 접수되므로 수동으로만 실행")]
+		[TestCase("005930", 0.1)]
+		public async Task PlaceFractionalSellOrderAsync(string stockCode, decimal orderQuantity)
+		{
+			var result = await client.DomesticStock.Fractional.PlaceSellOrderAsync(stockCode, orderQuantity);
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
+		}
+
+		[Explicit("실제 소수점 주문을 취소하므로 수동으로만 실행")]
+		[TestCase("1", "005930")]
+		public async Task CancelFractionalOrderAsync(string orderRequestId, string stockCode)
+		{
+			var result = await client.DomesticStock.Fractional.CancelOrderAsync(DateTime.Today, orderRequestId, stockCode);
+			Assert.That(result.ReturnCode, Is.EqualTo(0).Or.EqualTo(20));
 		}
 		#endregion
 

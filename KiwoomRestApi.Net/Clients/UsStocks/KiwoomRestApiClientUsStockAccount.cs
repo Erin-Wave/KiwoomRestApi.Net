@@ -292,7 +292,7 @@ namespace KiwoomRestApi.Net.Clients.UsStocks
 		/// </summary>
 		/// <param name="queryType">조회구분</param>
 		/// <param name="sellBuyType">매도수구분</param>
-		/// <param name="orderDate">주문일자 (미입력시 오늘 날짜로 조회)</param>
+		/// <param name="orderDate">주문일자 (미입력시 오늘 날짜로 조회, 한국시간 기준. 자정이 아닌 애프터마켓 종료 후에 다음날로 변경됨)</param>
 		/// <param name="exchangeType">거래소구분</param>
 		/// <param name="stockCode">종목코드</param>
 		/// <param name="oppositeTradeType">반대매매구분</param>

@@ -13,6 +13,7 @@ namespace KiwoomRestApi.Net.Objects
 			public const string Elw = "/api/dostk/elw";
 			public const string Etf = "/api/dostk/etf";
 			public const string ForeignInstitution = "/api/dostk/frgnistt";
+			public const string Fractional = "/api/dostk/frac";
 			public const string StockInfo = "/api/dostk/stkinfo";
 			public const string MarketCondition = "/api/dostk/mrkcond";
 			public const string Order = "/api/dostk/ordr";

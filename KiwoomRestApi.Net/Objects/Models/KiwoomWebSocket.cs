@@ -2380,6 +2380,12 @@ namespace KiwoomRestApi.Net.Objects.Models
 		/// T:NXT 애프터마켓 단일가 시작<br/>
 		/// U:NXT 애프터마켓 시작<br/>
 		/// V:NXT 애프터마켓 종료<br/>
+		/// G:코스피 매도 사이드카<br/>
+		/// H:코스피 매수 사이드카<br/>
+		/// I:코스닥 매도 사이드카<br/>
+		/// J:코스닥 매수 사이드카<br/>
+		/// X:코스피 사이드카 해제<br/>
+		/// Y:코스닥 사이드카 해제<br/>
 		/// </summary>
 		[JsonProperty("215")]
 		public string? MarketOperationType;

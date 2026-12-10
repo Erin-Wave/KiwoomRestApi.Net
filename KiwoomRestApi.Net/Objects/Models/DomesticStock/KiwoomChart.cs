@@ -41,6 +41,11 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		[JsonProperty("acc_trde_prica")]
 		public decimal? AccumulatedTransactionAmount;
 		/// <summary>
+		/// 누적거래량 (단위: 1주)
+		/// </summary>
+		[JsonProperty("acc_trde_qty")]
+		public decimal? AccumulatedVolume;
+		/// <summary>
 		/// 개인투자자
 		/// </summary>
 		[JsonProperty("ind_invsr")]

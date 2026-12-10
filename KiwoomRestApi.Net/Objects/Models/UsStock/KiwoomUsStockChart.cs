@@ -60,7 +60,8 @@ namespace KiwoomRestApi.Net.Objects.Models.UsStock
 		[JsonConverter(typeof(KiwoomDateTimeConverter))]
 		public DateTime? TradeTime;
 		/// <summary>
-		/// 영업일자
+		/// 영업일자 (bus_dt)<br/>
+		/// 2026-12-07부터 전환시점이 한국시간 10:30(서머타임 09:30)으로 변경되었습니다. (기존 18:00, 서머타임 17:00)
 		/// </summary>
 		[JsonProperty("bus_dt")]
 		[JsonConverter(typeof(KiwoomDateTimeConverter))]
@@ -134,6 +135,13 @@ namespace KiwoomRestApi.Net.Objects.Models.UsStock
 		[JsonProperty("dt")]
 		[JsonConverter(typeof(KiwoomDateTimeConverter))]
 		public DateTime? Date;
+		/// <summary>
+		/// 영업일자 (bus_dt)<br/>
+		/// 2026-12-07부터 전환시점이 한국시간 10:30(서머타임 09:30)으로 변경되었습니다. (기존 18:00, 서머타임 17:00)
+		/// </summary>
+		[JsonProperty("bus_dt")]
+		[JsonConverter(typeof(KiwoomDateTimeConverter))]
+		public DateTime? BusinessDate;
 		/// <summary>
 		/// 수정주가구분
 		/// </summary>
@@ -220,6 +228,13 @@ namespace KiwoomRestApi.Net.Objects.Models.UsStock
 		[JsonProperty("dt")]
 		[JsonConverter(typeof(KiwoomDateTimeConverter))]
 		public DateTime? Date;
+		/// <summary>
+		/// 영업일자 (bus_dt)<br/>
+		/// 2026-12-07부터 전환시점이 한국시간 10:30(서머타임 09:30)으로 변경되었습니다. (기존 18:00, 서머타임 17:00)
+		/// </summary>
+		[JsonProperty("bus_dt")]
+		[JsonConverter(typeof(KiwoomDateTimeConverter))]
+		public DateTime? BusinessDate;
 		/// <summary>
 		/// 수정주가구분
 		/// </summary>

@@ -23,12 +23,12 @@
 
 ```csharp
 // 기존 방식 (Obsolete, 향후 제거 예정)
-var stockInfo = await client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+var stockInfo = await client.StockInfo.GetStockInfoAsync("005930");
 var deposits = await client.Account.GetDepositsAsync(KiwoomAccountDepositQueryType.Normal);
 var buyOrderResult = await client.Order.PlaceOrderAsync(...);
 
 // 변경된 방식 (권장) - 국내주식은 DomesticStock 하위로 이동
-var stockInfo = await client.DomesticStock.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+var stockInfo = await client.DomesticStock.StockInfo.GetStockInfoAsync("005930");
 var deposits = await client.DomesticStock.Account.GetDepositsAsync(KiwoomAccountDepositQueryType.Normal);
 var buyOrderResult = await client.DomesticStock.Order.PlaceOrderAsync(...);
 
@@ -73,7 +73,7 @@ using KiwoomRestApi.Net.Clients;
 var client = await KiwoomRestApiClient.CreateAsync("_APP키_", "_SECRET키_", isMock: true);
 
 // 2. 삼성전자 주식 정보 조회
-var stockInfo = await client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+var stockInfo = await client.StockInfo.GetStockInfoAsync("005930");
 Console.WriteLine($"삼성전자 현재가: {stockInfo.Data.CurrentPrice}원");
 
 // 3. 당일 실현손익 조회
@@ -91,11 +91,12 @@ Console.WriteLine($"평가금액: {todayRealizedProfitLoss.Data.TodayRealizedPro
 | **계좌 관리** | 잔고, 주문내역, 예수금, 평가잔고, 실현손익 |
 | **주식 정보** | 현재가, 호가, 체결정보 |
 | **차트 데이터** | 일/주/월/분봉 차트 |
-| **주문 관리** | 매수/매도, 정정, 취소 |
+| **주문 관리** | 매수/매도, 정정, 취소, 예약주문 |
 | **시장 정보** | 업종, 테마, 순위, 외국인/기관 |
 | **실시간 데이터** | WebSocket 실시간 구독 |
 | **종목 검색** | ETF, ELW, 종목 정보 조회 |
 | **금현물 거래** | 금현물 시세, 주문, 잔고 |
+| **소수점 거래** | 소수점 가능종목, 금액 매수·수량 매도, 체결·미체결·잔고·온주전환 조회 |
 
 ---
 
@@ -138,7 +139,7 @@ public class TradingController : ControllerBase
 
 ```csharp
 // 현재가 조회
-var stockInfo = await client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+var stockInfo = await client.StockInfo.GetStockInfoAsync("005930");
 Console.WriteLine($"삼성전자 현재가: {stockInfo.Data.CurrentPrice}원");
 
 // 호가 조회
@@ -313,11 +314,11 @@ Console.WriteLine($"금현물 잔고평가금액: {goldEvaluationBalances.Data.B
 
 ### API 제한사항
 
-> 키움증권 REST API 유량 정책 (2026.07.02 기준, 계좌(토큰)별). 정책은 변경될 수 있으니 [키움 REST API 공지사항](https://openapi.kiwoom.com/board/Board0101View)을 확인하세요.
+> 키움증권 REST API 유량 정책 (2026.12.10 API 가이드 기준, 계좌(토큰)별). TR별 한도는 키움 API 가이드의 'TR 호출 한도'에 표시되며, 정책은 변경될 수 있으니 [키움 REST API 공지사항](https://openapi.kiwoom.com/board/Board0101View)을 확인하세요.
 
 | 구분 | 제한 | 권장사항 |
 |:----:|:----:|----------|
-| **국내주식 API 호출** | 주문 TR 초당 5 회, 조회 TR 초당 5 회 | Rate limiting 구현 |
+| **국내주식 API 호출** | 기본 초당 5 회 (주문 TR 포함)<br>**초당 1 회** (31개, 2026.11.12~): 계좌 TR kt00001~kt00018, 예약 조회 kt03317·kt03318, 소수점 조회 ka14640·kt14404~kt14407·kt14430·kt14641, 금현물 계좌 kt50020·kt50021·kt50030~kt50032·kt50075, ka00190·ka00196·ka04196<br>**초당 3 회** (51개, 2026.12.09~ 일시 감축): 차트 ka10079~ka10083·ka10094·ka11079~ka11083·ka11094·ka20004~ka20008·ka20019·ka50079~ka50083·ka50091·ka50092, 일별주가 ka10086, 투자자/기관 ka10044~ka10047·ka10060·ka10063·ka10064·ka10066·ka10078, 호가·체결 ka10004~ka10007·ka10011 등 | Rate limiting 구현, TR별 한도 확인 |
 | **미국주식 API 호출** | 주문 10 회 / 조회 5 회 / 환전 1 회 (초당, 피크타임 09~10시는 3 / 3 / 1 회)<br>전체 초당 50 회, 차트 초당 20 회, 종목리스트(usa10099) 분당 5 회 | Rate limiting 구현 |
 | **모의투자** | TR 1개당 초당 1 회 | 테스트 시 호출 간격 조절 |
 | **실시간 구독** | 세션당 200 종목 | 필요한 종목만 구독 |
@@ -330,20 +331,16 @@ Console.WriteLine($"금현물 잔고평가금액: {goldEvaluationBalances.Data.B
 ```csharp
 // 권장: CancellationToken 사용
 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-var result = await client.StockInfo.GetStockInfoAsync(
-    "005930", 
-    DateTime.Today,
-    KiwoomStockInfoMarginLoanType.Loan, 
-    cts.Token);
+var result = await client.StockInfo.GetStockInfoAsync("005930", cts.Token);
 
 // 권장: 배치 처리
 var stockCodes = new[] { "005930", "000660", "035420" };
 var tasks = stockCodes.Select(code =>
-    client.StockInfo.GetStockInfoAsync(code, DateTime.Today, KiwoomStockInfoMarginLoanType.Loan));
+    client.StockInfo.GetStockInfoAsync(code));
 var results = await Task.WhenAll(tasks);
 
 // 주의: 동기 블로킹은 피하세요
-// var result = client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan).Result;
+// var result = client.StockInfo.GetStockInfoAsync("005930").Result;
 ```
 
 ---
@@ -363,6 +360,58 @@ var results = await Task.WhenAll(tasks);
 
 <details>
 <summary><strong>Release Notes</strong></summary>
+
+### v0.11.0 (2026-12-10)
+- 키움 REST API 가이드·공지사항(2026.10~12) 변경분 반영 (국내주식 예약주문·소수점 매매 신설, 미국주식 23시간 30분 거래 대응, 유량 정책 변경 등)
+
+> ⚠️ **변경 안내**
+> - `StockInfo.GetStockInfoAsync(stockCode, date, marginLoanType)`(ka10001)은 명세에 없는 `dt`, `qry_tp`를 보내던 시그니처라 `[Obsolete]`로 표시했습니다. `GetStockInfoAsync(stockCode)`를 사용하세요.
+> - `StockInfo.GetOpenChangeRatesAsync`(ka10028)에서 거래대금조건에 가격대 열거형(`KiwoomStockInfoPriceCondition`)을 받던 오버로드는 의도와 다른 거래대금 조건으로 조회되는 문제가 있어 `[Obsolete]`로 표시했습니다. `KiwoomStockInfoTransactionAmountCondition`을 받는 오버로드를 사용하세요.
+
+#### 국내주식
+- 추가: | kt03311, kt03312 | 예약 매수주문, 예약 매도주문 (`ReserveOrderAsync`)
+- 추가: | kt03315, kt03316 | 신용/대출예약 매수주문, 매도주문 (`ReserveCreditOrderAsync`, 신용구분으로 TR 자동 선택)
+- 추가: | kt03313 | 예약주문 취소 (`CancelReservedOrderAsync`)
+- 추가: | kt03317 | 일자별 예약 조회 (`GetDailyReservedOrdersAsync`)
+- 추가: | kt03318 | 예약내역 조회 (`GetReservedOrdersAsync`)
+- 추가: | kt03320 | 예약주문 단가 정정 (`ModifyReservedOrderPriceAsync`)
+- 추가: | kt03321 | 기간예약주문 종료일자 정정 (`ModifyReservedOrderEndDateAsync`)
+- 추가: 소수점 매매 클라이언트 `client.DomesticStock.Fractional` (`/api/dostk/frac`)
+- 추가: | ka14640 | 소수점 가능종목 전체조회 (`GetAvailableStocksAsync`)
+- 추가: | kt14401 | 소수점 매수주문 (`PlaceBuyOrderAsync`, 금액 주문)
+- 추가: | kt14402 | 소수점 매도주문 (`PlaceSellOrderAsync`, 소수점 수량 주문)
+- 추가: | kt14403 | 소수점 취소주문 (`CancelOrderAsync`)
+- 추가: | kt14404 | 소수점 체결배분내역 조회 (`GetFilledDistributionsAsync`)
+- 추가: | kt14405 | 소수점 미체결내역 조회 (`GetUnfilledOrdersAsync`)
+- 추가: | kt14406 | 소수점 주문가능금액 조회 (`GetAvailableOrderAmountAsync`)
+- 추가: | kt14407 | 소수점 잔고조회 (`GetBalancesAsync`)
+- 추가: | kt14430 | 소수점 온주전환 내역 조회 (`GetConversionsAsync`)
+- 추가: | kt14641 | 소수점 가능여부 조회 (`GetOrderAvailabilityAsync`)
+- 추가: | ka11310 | 애프터마켓등락률상위 (`GetAfterMarketChangeRateTopsAsync`)
+- 추가: | ka11370 | KRX/NXT괴리율순위 (`GetKrxNxtDisparityRanksAsync`)
+- 추가: | ka06550 | 인포스탁 섹터 구성종목 조회 (`GetInfostockSectorComponentStocksAsync`)
+- 추가: | ka10106 | 인포스탁 테마코드 리스트 조회 (`GetInfostockThemeCodesAsync`)
+- 추가: | ka10107 | 인포스탁 테마상세 종목리스트 조회 (`GetInfostockThemeStocksAsync`)
+- 추가: | ka10086 | 일별주가요청 응답에 KRX정규종가·전일대비기호·전일대비·등락률 필드 (`KrxRegularClose` 등)
+- 추가: | ka10060 | 종목별투자자기관별차트요청 응답에 누적거래량(`AccumulatedVolume`) 필드
+- 추가: 실시간 장시작시간(0s) 장운영구분(215)에 사이드카 발동·해제(G, H, I, J, X, Y) 설명
+- 변경: | ka10001 | 주식기본정보요청을 명세대로 종목코드만 보내는 `GetStockInfoAsync(stockCode)` 추가
+- 변경: | ka10028 | 시가대비등락률요청 거래대금조건을 명세 값(`KiwoomStockInfoTransactionAmountCondition`)으로 보내는 오버로드 추가
+- 변경: | ka90008, ka90013, ka10003, ka10084, ka40007 | 응답 거래소구분(`stex_tp`)이 `"통합"`일 때(SOR `_AL` 종목코드 조회 등) 역직렬화 예외가 나던 문제 수정 ([#3](https://github.com/Erin-Wave/KiwoomRestApi.Net/issues/3)). 거래소구분 응답 필드는 알 수 없는 값을 예외 대신 `null`로 받습니다.
+- 삭제(Obsolete): `GetStockInfoAsync(stockCode, date, marginLoanType)`(ka10001), `GetOpenChangeRatesAsync(..., KiwoomStockInfoPriceCondition, ...)`(ka10028)
+
+#### 미국주식
+- 추가: | FE | 미국주식 실시간 체결가에 영업일(50001), 정규장종가(50900), 정규장대비기호(50901), 정규장대비(50902), 정규장등락률(50903) 필드
+- 추가: | usa06012~usa06016 | 미국주식 일·주·월·년·분기 차트 응답에 영업일자(`BusinessDate`) 필드
+- 추가: | usa20151, usa20590 | 미국주식 일별 체결내역·일별주가 응답에 영업일자(`BusinessDate`) 필드
+- 변경: | FE | 장구분(290)에 주간거래(3) 설명 추가
+- 변경: 영업일자(bus_dt) 전환시점 변경(한국시간 10:30, 서머타임 09:30) 설명 갱신
+- 변경: | ust21150 | 주문일자가 자정이 아닌 애프터마켓 종료 후 다음날로 바뀐다는 설명 추가
+
+#### 기타
+- 변경: README API 제한사항을 키움 유량 정책(2026.12 기준: 계좌 TR 초당 1회, 시세·차트 TR 초당 3회 일시 감축 등)으로 갱신
+- 변경: 빌드 전용 의존성 `Microsoft.SourceLink.GitHub` 10.0.300 → 10.0.405 (전이 의존성 `Microsoft.Build.Tasks.Git` 취약점 [GHSA-23fw-v26w-5fgq](https://github.com/advisories/GHSA-23fw-v26w-5fgq) 해결, 패키지 사용자에게는 전달되지 않는 빌드 시점 의존성)
+- 추가: 네트워크 없이 요청 본문과 응답 파싱을 검증하는 오프라인 단위 테스트(`KiwoomRestApiClientOfflineTests`), 실제 주문이 접수되는 신규 통합 테스트는 `[Explicit]`로 표시
 
 ### v0.10.0 (2026-10-12)
 - 키움 REST API 공지사항(2026.07~10) 및 API 가이드 변경분 반영 (KRX 애프터마켓 신설·NXT 제도 개편, 신규 TR, 조건검색 통합시세 등)

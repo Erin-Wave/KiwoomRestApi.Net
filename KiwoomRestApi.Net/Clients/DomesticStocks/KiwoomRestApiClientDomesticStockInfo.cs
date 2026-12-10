@@ -40,11 +40,27 @@ namespace KiwoomRestApi.Net.Clients.DomesticStocks
 		/// <summary>
 		/// | ka10001 | 주식기본정보요청
 		/// </summary>
-		/// <param name="stockCode"></param>
-		/// <param name="date"></param>
-		/// <param name="marginLoanType"></param>
+		/// <param name="stockCode">종목코드 (KRX:039490, NXT:039490_NX, SOR:039490_AL)</param>
 		/// <param name="cancellationToken"></param>
 		/// <returns></returns>
+		public async Task<KiwoomRestApiResponse<KiwoomStockInfoGetStockInfo>> GetStockInfoAsync(string stockCode, CancellationToken cancellationToken = default)
+		{
+			const string apiId = "ka10001";
+			var body = new HttpParameterMap()
+				.AddField("stk_cd", stockCode);
+
+			return await _client.PostKiwoomRestApiAsync<KiwoomStockInfoGetStockInfo>(_endpoint, apiId, body, cancellationToken).ConfigureAwait(false);
+		}
+
+		/// <summary>
+		/// | ka10001 | 주식기본정보요청
+		/// </summary>
+		/// <param name="stockCode"></param>
+		/// <param name="date">명세에 없는 파라미터입니다. (무시됨)</param>
+		/// <param name="marginLoanType">명세에 없는 파라미터입니다. (무시됨)</param>
+		/// <param name="cancellationToken"></param>
+		/// <returns></returns>
+		[Obsolete("ka10001 요청 명세에는 종목코드만 있습니다. GetStockInfoAsync(string stockCode, CancellationToken cancellationToken)을 사용하세요.")]
 		public async Task<KiwoomRestApiResponse<KiwoomStockInfoGetStockInfo>> GetStockInfoAsync(string stockCode, DateTime date, KiwoomStockInfoMarginLoanType marginLoanType, CancellationToken cancellationToken = default)
 		{
 			const string apiId = "ka10001";
@@ -314,11 +330,43 @@ namespace KiwoomRestApi.Net.Clients.DomesticStocks
 		/// <param name="isIncludeUpDown"></param>
 		/// <param name="stockCondition"></param>
 		/// <param name="creditCondition"></param>
-		/// <param name="transactionAmountCondition"></param>
+		/// <param name="transactionAmountCondition">거래대금조건</param>
 		/// <param name="changeCondition"></param>
 		/// <param name="stockExchangeType"></param>
 		/// <param name="cancellationToken"></param>
 		/// <returns></returns>
+		public async Task<KiwoomRestApiResponse<KiwoomStockInfoGetOpenChangeRates>> GetOpenChangeRatesAsync(KiwoomStockInfoChangeSortType sortType, decimal minVolume, KiwoomStockInfoMarketType marketType, bool isIncludeUpDown, KiwoomStockInfoStockCondition stockCondition, KiwoomStockInfoCreditCondition creditCondition, KiwoomStockInfoTransactionAmountCondition transactionAmountCondition, KiwoomStockInfoChangeCondition changeCondition, KiwoomStockInfoStockExchangeType stockExchangeType, CancellationToken cancellationToken = default)
+		{
+			const string apiId = "ka10028";
+			var body = new HttpParameterMap()
+				.AddField("sort_tp", sortType)
+				.AddField("trde_qty_cnd", minVolume / 1000)
+				.AddField("mrkt_tp", marketType)
+				.AddField("updown_incls", isIncludeUpDown)
+				.AddField("stk_cnd", stockCondition)
+				.AddField("crd_cnd", creditCondition)
+				.AddField("trde_prica_cnd", transactionAmountCondition)
+				.AddField("flu_cnd", changeCondition)
+				.AddField("stex_tp", stockExchangeType);
+
+			return await _client.PostKiwoomRestApiAsync<KiwoomStockInfoGetOpenChangeRates>(_endpoint, apiId, body, cancellationToken).ConfigureAwait(false);
+		}
+
+		/// <summary>
+		/// | ka10028 | 시가대비등락률요청
+		/// </summary>
+		/// <param name="sortType"></param>
+		/// <param name="minVolume"></param>
+		/// <param name="marketType"></param>
+		/// <param name="isIncludeUpDown"></param>
+		/// <param name="stockCondition"></param>
+		/// <param name="creditCondition"></param>
+		/// <param name="transactionAmountCondition">가격대 열거형 값이 그대로 거래대금조건 코드로 전송되어 의도와 다른 조건으로 조회됩니다.</param>
+		/// <param name="changeCondition"></param>
+		/// <param name="stockExchangeType"></param>
+		/// <param name="cancellationToken"></param>
+		/// <returns></returns>
+		[Obsolete("거래대금조건(trde_prica_cnd)에 가격대 열거형(KiwoomStockInfoPriceCondition)을 쓰던 잘못된 시그니처입니다. KiwoomStockInfoTransactionAmountCondition을 받는 오버로드를 사용하세요.")]
 		public async Task<KiwoomRestApiResponse<KiwoomStockInfoGetOpenChangeRates>> GetOpenChangeRatesAsync(KiwoomStockInfoChangeSortType sortType, decimal minVolume, KiwoomStockInfoMarketType marketType, bool isIncludeUpDown, KiwoomStockInfoStockCondition stockCondition, KiwoomStockInfoCreditCondition creditCondition, KiwoomStockInfoPriceCondition transactionAmountCondition, KiwoomStockInfoChangeCondition changeCondition, KiwoomStockInfoStockExchangeType stockExchangeType, CancellationToken cancellationToken = default)
 		{
 			const string apiId = "ka10028";

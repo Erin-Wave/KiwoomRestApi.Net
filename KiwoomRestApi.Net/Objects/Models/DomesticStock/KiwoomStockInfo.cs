@@ -574,6 +574,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분 - KRX, NXT, 통합
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomStockInfoStockExchangeType? ExchangeType;
 	}
 
@@ -1568,6 +1569,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomStockInfoStockExchangeType? ExchangeType;
 	}
 
@@ -1951,6 +1953,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분 - KRX, NXT, 통합
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomStockInfoStockExchangeType? ExchangeType;
 	}
 

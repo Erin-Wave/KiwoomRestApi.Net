@@ -440,7 +440,8 @@ namespace KiwoomRestApi.Net.Objects.Models.UsStock
 		[JsonProperty("228")]
 		public decimal? TradeMomentum;
 		/// <summary>
-		/// 장구분 (290)
+		/// 장구분 (290)<br/>
+		/// 0:정규장, 1:프리마켓, 2:애프터마켓, 3:주간거래(한국시간 11:00~18:00, 서머타임 10:00~17:00), 4:주간거래
 		/// </summary>
 		[JsonProperty("290")]
 		public string? MarketType;
@@ -449,6 +450,31 @@ namespace KiwoomRestApi.Net.Objects.Models.UsStock
 		/// </summary>
 		[JsonProperty("51020")]
 		public string? LocalTradeTime;
+		/// <summary>
+		/// 영업일 (50001)
+		/// </summary>
+		[JsonProperty("50001")]
+		public string? BusinessDate;
+		/// <summary>
+		/// 정규장종가 (50900)
+		/// </summary>
+		[JsonProperty("50900")]
+		public KiwoomDecimal? RegularMarketClose;
+		/// <summary>
+		/// 정규장대비기호 (50901)
+		/// </summary>
+		[JsonProperty("50901")]
+		public string? RegularMarketChangeSign;
+		/// <summary>
+		/// 정규장대비 (50902)
+		/// </summary>
+		[JsonProperty("50902")]
+		public KiwoomDecimal? RegularMarketChange;
+		/// <summary>
+		/// 정규장등락률 (50903)
+		/// </summary>
+		[JsonProperty("50903")]
+		public KiwoomDecimal? RegularMarketChangeRate;
 	}
 
 	/// <summary>

@@ -81,5 +81,10 @@ namespace KiwoomRestApi.Net.Clients.DomesticStocks
 		/// 관심종목 관련 기능을 제공합니다.
 		/// </summary>
 		public KiwoomRestApiClientDomesticStockWatchlist Watchlist { get; set; } = new KiwoomRestApiClientDomesticStockWatchlist(client);
+
+		/// <summary>
+		/// 소수점 매매 관련 기능을 제공합니다.
+		/// </summary>
+		public KiwoomRestApiClientDomesticStockFractional Fractional { get; set; } = new KiwoomRestApiClientDomesticStockFractional(client);
 	}
 }

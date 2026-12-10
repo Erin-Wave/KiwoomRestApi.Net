@@ -15,7 +15,7 @@ namespace KiwoomRestApi.Net.Objects.Commons
 	/// <example>
 	/// <code>
 	/// // API 호출 및 응답 처리
-	/// var response = await client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+	/// var response = await client.StockInfo.GetStockInfoAsync("005930");
 	/// 
 	/// if (response.IsSuccess)
 	/// {

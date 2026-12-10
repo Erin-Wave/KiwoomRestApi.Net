@@ -12,7 +12,7 @@ namespace KiwoomRestApi.Net.Clients.DomesticStocks
 {
 	/// <summary>
 	/// 순위정보 API 클라이언트
-	/// 현재 25개
+	/// 현재 27개
 	/// </summary>
 	/// <param name="client"></param>
 	public class KiwoomRestApiClientDomesticStockRankingInfo(KiwoomRestApiClient client) : BaseClient
@@ -72,13 +72,81 @@ namespace KiwoomRestApi.Net.Clients.DomesticStocks
 		/// <param name="range">범위 조건 (null이면 미설정)</param>
 		/// <param name="unit">API 단위로 환산하기 위한 나눗수</param>
 		/// <param name="minSignKey">최소 부등호 필드명 (기본값: {prefix}_min_sign)</param>
-		private static void AddRangeCondition(HttpParameterMap body, string prefix, KiwoomRankingInfoRangeCondition? range, decimal unit, string? minSignKey = null)
+		/// <param name="flagKey">사용자조건 설정 여부 필드명 (기본값: {prefix}_tp)</param>
+		private static void AddRangeCondition(HttpParameterMap body, string prefix, KiwoomRankingInfoRangeCondition? range, decimal unit, string? minSignKey = null, string? flagKey = null)
 		{
-			body.AddField($"{prefix}_tp", range is not null)
+			body.AddField(flagKey ?? $"{prefix}_tp", range is not null)
 				.AddField($"{prefix}_min", range?.Min / unit)
 				.AddField($"{prefix}_max", range?.Max / unit)
 				.AddField(minSignKey ?? $"{prefix}_min_sign", range?.IsMinInclusive)
 				.AddField($"{prefix}_max_sign", range?.IsMaxInclusive);
+		}
+
+		/// <summary>
+		/// | ka11310 | 애프터마켓등락률상위
+		/// </summary>
+		/// <remarks>
+		/// 통합(KRX+NXT) 기준으로만 제공되므로 거래소구분은 통합(3)으로 고정해 보냅니다.
+		/// </remarks>
+		/// <param name="marketType">시장구분</param>
+		/// <param name="sortType">조회구분</param>
+		/// <param name="isIncludeUpDown">상하한 적용 여부</param>
+		/// <param name="stockCondition">종목구분</param>
+		/// <param name="minVolume">거래량 (0:전체, 1만주, 5만주, 10만주, 20만주, 30만주, 50만주, 100만주 이상 중 선택)</param>
+		/// <param name="creditCondition">신용구분</param>
+		/// <param name="priceCondition">가격대 (가격 사용자조건을 지정하지 않을 때 적용)</param>
+		/// <param name="marketCapCondition">시가총액구분 (시가총액 사용자조건을 지정하지 않을 때 적용)</param>
+		/// <param name="minTransactionAmount">거래대금 (0:전체, 3천만원, 5천만원, 1억원, 3억원, 5억원, 10억원, 30억원, 50억원, 100억원, 300억원, 500억원 이상 중 선택, 거래대금 사용자조건을 지정하지 않을 때 적용)</param>
+		/// <param name="priceRange">가격 사용자조건 - 단위: 원</param>
+		/// <param name="marketCapRange">시가총액 사용자조건 - 단위: 원 (억원 단위로 환산해 전송)</param>
+		/// <param name="transactionAmountRange">거래대금 사용자조건 - 단위: 원 (억원 단위로 환산해 전송)</param>
+		/// <param name="cancellationToken"></param>
+		/// <returns></returns>
+		public async Task<KiwoomRestApiResponse<KiwoomRankingInfoGetAfterMarketChangeRateTops>> GetAfterMarketChangeRateTopsAsync(KiwoomRankingInfoMarketType marketType, KiwoomRankingInfoChangeSortType sortType, bool isIncludeUpDown, KiwoomRankingInfoStockCondition stockCondition, decimal minVolume, KiwoomRankingInfoCreditCondition creditCondition, KiwoomRankingInfoPriceCondition priceCondition = KiwoomRankingInfoPriceCondition.All, KiwoomRankingInfoMarketCapCondition marketCapCondition = KiwoomRankingInfoMarketCapCondition.All, decimal minTransactionAmount = 0, KiwoomRankingInfoRangeCondition? priceRange = null, KiwoomRankingInfoRangeCondition? marketCapRange = null, KiwoomRankingInfoRangeCondition? transactionAmountRange = null, CancellationToken cancellationToken = default)
+		{
+			const string apiId = "ka11310";
+			var body = new HttpParameterMap()
+				.AddField("mrkt_tp", marketType)
+				.AddField("qry_tp", sortType)
+				.AddField("updown_incls", isIncludeUpDown)
+				.AddField("stk_tp", stockCondition)
+				.AddField("trde_qty_tp", minVolume / 1000)
+				.AddField("crd_tp", creditCondition)
+				.AddField("pric_tp", priceCondition)
+				.AddField("mac_tp", marketCapCondition)
+				.AddField("trde_prica_tp", minTransactionAmount / 10_000_000)
+				.AddField("stex_tp", KiwoomRankingInfoStockExchangeType.Unified);
+
+			// ka11310은 사용자조건 설정 필드명이 {prefix}_usr이고, 가격은 pric_cnd_usr로 접두어가 다릅니다.
+			AddRangeCondition(body, "price_cnd", priceRange, 1, flagKey: "pric_cnd_usr");
+			AddRangeCondition(body, "mac_cnd", marketCapRange, 100_000_000, flagKey: "mac_cnd_usr");
+			// 명세의 필드명이 trde_prica_cnd_min_sgin(오타)이므로 그대로 사용합니다.
+			AddRangeCondition(body, "trde_prica_cnd", transactionAmountRange, 100_000_000, "trde_prica_cnd_min_sgin", "trde_prica_cnd_usr");
+
+			return await _client.PostKiwoomRestApiAsync<KiwoomRankingInfoGetAfterMarketChangeRateTops>(_endpoint, apiId, body, cancellationToken).ConfigureAwait(false);
+		}
+
+		/// <summary>
+		/// | ka11370 | KRX/NXT괴리율순위
+		/// </summary>
+		/// <param name="marketType">시장구분</param>
+		/// <param name="sortType">정렬구분1 (괴리율, 괴리폭)</param>
+		/// <param name="topBottomType">정렬구분2 (상위, 하위)</param>
+		/// <param name="date">일자</param>
+		/// <param name="isApplyKrxRegularClose">KRX정규장종가 적용 여부</param>
+		/// <param name="cancellationToken"></param>
+		/// <returns></returns>
+		public async Task<KiwoomRestApiResponse<KiwoomRankingInfoGetKrxNxtDisparityRanks>> GetKrxNxtDisparityRanksAsync(KiwoomRankingInfoMarketType marketType, KiwoomRankingInfoDisparitySortType sortType, KiwoomRankingInfoTopBottomType topBottomType, DateTime? date = null, bool isApplyKrxRegularClose = false, CancellationToken cancellationToken = default)
+		{
+			const string apiId = "ka11370";
+			var body = new HttpParameterMap()
+				.AddField("mrkt_tp", marketType)
+				.AddField("sort_tp_1", sortType)
+				.AddField("sort_tp_2", topBottomType)
+				.AddField("dt", date)
+				.AddField("krx_after_tp", isApplyKrxRegularClose);
+
+			return await _client.PostKiwoomRestApiAsync<KiwoomRankingInfoGetKrxNxtDisparityRanks>(_endpoint, apiId, body, cancellationToken).ConfigureAwait(false);
 		}
 
 		/// <summary>

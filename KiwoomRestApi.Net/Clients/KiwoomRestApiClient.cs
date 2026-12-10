@@ -25,7 +25,7 @@ namespace KiwoomRestApi.Net.Clients
 	/// <example>
 	/// <code>
 	/// var client = KiwoomRestApiClient.Create(appKey, secretKey, true);
-	/// var stockInfo = await client.StockInfo.GetStockInfoAsync("005930", DateTime.Today, KiwoomStockInfoMarginLoanType.Loan);
+	/// var stockInfo = await client.StockInfo.GetStockInfoAsync("005930");
 	/// Console.WriteLine($"삼성전자 현재가: {stockInfo.Data.CurrentPrice}원");
 	/// </code>
 	/// </example>

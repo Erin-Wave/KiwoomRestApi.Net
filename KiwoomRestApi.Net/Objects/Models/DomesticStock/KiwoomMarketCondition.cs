@@ -1799,6 +1799,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomMarketConditionStockExchangeType? ExchangeType;
 	}
 
@@ -2278,6 +2279,26 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// </summary>
 		[JsonProperty("crd_remn_rt")]
 		public decimal? CreditBalanceRate;
+		/// <summary>
+		/// KRX정규종가 - KRX 정규장 종가 (애프터마켓 시세 반영 전)
+		/// </summary>
+		[JsonProperty("krx_after_pric")]
+		public KiwoomDecimal? KrxRegularClose;
+		/// <summary>
+		/// KRX정규종가전일대비기호
+		/// </summary>
+		[JsonProperty("krx_after_pred_pre_sig")]
+		public string? KrxRegularCloseChangeSign;
+		/// <summary>
+		/// KRX정규종가전일대비
+		/// </summary>
+		[JsonProperty("krx_after_pred_pre")]
+		public KiwoomDecimal? KrxRegularCloseChange;
+		/// <summary>
+		/// KRX정규종가등락률
+		/// </summary>
+		[JsonProperty("krx_after_flu_rt")]
+		public KiwoomDecimal? KrxRegularCloseChangeRate;
 	}
 
 	public record KiwoomMarketConditionGetAfterMarketSinglePriceOrderBook
@@ -2869,6 +2890,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소 구분
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomMarketConditionStockExchangeType? ExchangeType;
 	}
 
@@ -3016,6 +3038,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomMarketConditionStockExchangeType? ExchangeType;
 	}
 
@@ -3329,6 +3352,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분 - KRX, NXT, 통합
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomMarketConditionStockExchangeType? ExchangeType;
 	}
 
@@ -3536,6 +3560,7 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		/// 거래소구분 - KRX, NXT, 통합
 		/// </summary>
 		[JsonProperty("stex_tp")]
+		[JsonConverter(typeof(KiwoomStockExchangeTypeConverter))]
 		public KiwoomMarketConditionStockExchangeType? ExchangeType;
 	}
 }

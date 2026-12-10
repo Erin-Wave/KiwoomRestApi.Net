@@ -1879,6 +1879,181 @@ namespace KiwoomRestApi.Net.Objects.Models.DomesticStock
 		public decimal? TransactionAmount;
 	}
 
+	public record KiwoomRankingInfoGetAfterMarketChangeRateTops
+	{
+		/// <summary>
+		/// 애프터마켓등락률상위 목록
+		/// </summary>
+		[JsonProperty("result_list")]
+		public IEnumerable<KiwoomRankingInfoGetAfterMarketChangeRateTopItem>? Items;
+	}
+	public record KiwoomRankingInfoGetAfterMarketChangeRateTopItem
+	{
+		/// <summary>
+		/// 순위
+		/// </summary>
+		[JsonProperty("rank")]
+		public int? Rank;
+		/// <summary>
+		/// 종목코드
+		/// </summary>
+		[JsonProperty("stk_cd")]
+		public string? StockCode;
+		/// <summary>
+		/// 종목명
+		/// </summary>
+		[JsonProperty("stk_nm")]
+		public string? StockName;
+		/// <summary>
+		/// 현재가
+		/// </summary>
+		[JsonProperty("cur_prc")]
+		public KiwoomDecimal? CurrentPrice;
+		/// <summary>
+		/// 전일대비기호
+		/// </summary>
+		[JsonProperty("pred_pre_sig")]
+		public string? ChangeSign;
+		/// <summary>
+		/// 전일대비
+		/// </summary>
+		[JsonProperty("pred_pre")]
+		public KiwoomDecimal? Change;
+		/// <summary>
+		/// 등락률
+		/// </summary>
+		[JsonProperty("flu_rt")]
+		public KiwoomDecimal? ChangeRate;
+		/// <summary>
+		/// 매도잔량
+		/// </summary>
+		[JsonProperty("sel_req")]
+		public decimal? SellRemainQuantity;
+		/// <summary>
+		/// 매수잔량
+		/// </summary>
+		[JsonProperty("buy_req")]
+		public decimal? BuyRemainQuantity;
+		/// <summary>
+		/// 거래량
+		/// </summary>
+		[JsonProperty("trde_qty")]
+		public decimal? Volume;
+		/// <summary>
+		/// 체결강도
+		/// </summary>
+		[JsonProperty("cntr_str")]
+		public decimal? TradeStrength;
+		/// <summary>
+		/// 전일비
+		/// </summary>
+		[JsonProperty("pred_rt")]
+		public KiwoomDecimal? PreviousDayRate;
+		/// <summary>
+		/// 거래대금
+		/// </summary>
+		[JsonProperty("trde_prica")]
+		public decimal? TransactionAmount;
+	}
+
+
+	public record KiwoomRankingInfoGetKrxNxtDisparityRanks
+	{
+		/// <summary>
+		/// KRX/NXT괴리율순위 목록
+		/// </summary>
+		[JsonProperty("result_list")]
+		public IEnumerable<KiwoomRankingInfoGetKrxNxtDisparityRankItem>? Items;
+	}
+	public record KiwoomRankingInfoGetKrxNxtDisparityRankItem
+	{
+		/// <summary>
+		/// 순위
+		/// </summary>
+		[JsonProperty("rank")]
+		public int? Rank;
+		/// <summary>
+		/// 종목코드
+		/// </summary>
+		[JsonProperty("stk_cd")]
+		public string? StockCode;
+		/// <summary>
+		/// 종목명
+		/// </summary>
+		[JsonProperty("stk_nm")]
+		public string? StockName;
+		/// <summary>
+		/// NXT현재가
+		/// </summary>
+		[JsonProperty("nxt_cur_prc")]
+		public KiwoomDecimal? NxtCurrentPrice;
+		/// <summary>
+		/// NXT전일대비기호
+		/// </summary>
+		[JsonProperty("nxt_pred_pre_sig")]
+		public string? NxtChangeSign;
+		/// <summary>
+		/// NXT전일대비
+		/// </summary>
+		[JsonProperty("nxt_pred_pre")]
+		public KiwoomDecimal? NxtChange;
+		/// <summary>
+		/// NXT등락률
+		/// </summary>
+		[JsonProperty("nxt_flu_rt")]
+		public KiwoomDecimal? NxtChangeRate;
+		/// <summary>
+		/// NXT거래량
+		/// </summary>
+		[JsonProperty("nxt_trde_qty")]
+		public decimal? NxtVolume;
+		/// <summary>
+		/// NXT거래대금
+		/// </summary>
+		[JsonProperty("nxt_trde_prica")]
+		public decimal? NxtTransactionAmount;
+		/// <summary>
+		/// KRX현재가
+		/// </summary>
+		[JsonProperty("krx_cur_prc")]
+		public KiwoomDecimal? KrxCurrentPrice;
+		/// <summary>
+		/// KRX전일대비기호
+		/// </summary>
+		[JsonProperty("krx_pred_pre_sig")]
+		public string? KrxChangeSign;
+		/// <summary>
+		/// KRX전일대비
+		/// </summary>
+		[JsonProperty("krx_pred_pre")]
+		public KiwoomDecimal? KrxChange;
+		/// <summary>
+		/// KRX등락률
+		/// </summary>
+		[JsonProperty("krx_flu_rt")]
+		public KiwoomDecimal? KrxChangeRate;
+		/// <summary>
+		/// KRX거래량
+		/// </summary>
+		[JsonProperty("krx_trde_qty")]
+		public decimal? KrxVolume;
+		/// <summary>
+		/// KRX거래대금
+		/// </summary>
+		[JsonProperty("krx_trde_prica")]
+		public decimal? KrxTransactionAmount;
+		/// <summary>
+		/// 괴리폭 (NXT현재가 - KRX현재가)
+		/// </summary>
+		[JsonProperty("disp_gap")]
+		public KiwoomDecimal? DisparityGap;
+		/// <summary>
+		/// 괴리율
+		/// </summary>
+		[JsonProperty("disp_rt")]
+		public KiwoomDecimal? DisparityRate;
+	}
+
 	public record KiwoomRankingInfoGetTradeAmountRangeTransactionRatios
 	{
 		/// <summary>
