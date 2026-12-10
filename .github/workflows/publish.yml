@@ -1,0 +1,67 @@
+# NuGet Trusted Publishing (OIDC) 배포
+# - v0.11.0 같은 태그를 푸시하면 csproj 버전과 태그가 같은지 확인한 뒤 nuget.org에 배포합니다.
+# - Actions 탭에서 수동 실행(workflow_dispatch)도 가능합니다. 이때는 csproj 버전 그대로 배포합니다.
+# - 필요한 설정: 저장소 시크릿 NUGET_USER (nuget.org 프로필 이름),
+#   nuget.org Trusted Publishing 정책 (Repository Owner: Erin-Wave, Repository: KiwoomRestApi.Net, Workflow File: publish.yml)
+name: Publish to NuGet
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # nuget.org 단기 API 키 발급(OIDC)에 필요
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version=$(dotnet msbuild KiwoomRestApi.Net/KiwoomRestApi.Net.csproj -getProperty:Version)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::태그(${GITHUB_REF_NAME})와 csproj 버전(${version})이 다릅니다."
+            exit 1
+          fi
+
+      # 라이브 테스트는 실계정 키가 필요하므로 오프라인 테스트만 실행
+      - name: Test (offline)
+        run: dotnet test KiwoomRestApi.Net.Tests/KiwoomRestApi.Net.Tests.csproj -c Release --filter "FullyQualifiedName~KiwoomRestApiClientOfflineTests"
+
+      - name: Pack
+        run: dotnet pack KiwoomRestApi.Net/KiwoomRestApi.Net.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true
+
+      - name: NuGet login (OIDC → 1시간짜리 임시 API 키)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # .snupkg(심볼 패키지)는 같은 폴더에 있으면 함께 올라갑니다
+      - name: NuGet push
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/
